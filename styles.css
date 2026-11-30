@@ -1448,3 +1448,23 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .banner-frame.is-valla picture { display: block; width: 100%; height: 100%; }
 @media (max-width: 760px) { .banner-frame.is-valla { aspect-ratio: 4 / 5; } }
 @media (max-width: 760px) { .banner-frame.is-valla { aspect-ratio: 1200 / 1320; } }
+
+/* =========================================================
+   COLECCIÓN: botón de compra en cada prenda (lleva a su ficha en la vitrina)
+   ========================================================= */
+.pv-buy { display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem; min-height: 46px; margin: 1.6rem 0 1.4rem; padding: 0 1.5rem;
+  background: var(--white); color: var(--black); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; transition: background 0.2s, color 0.2s; }
+.pv-buy span { transition: transform 0.3s var(--ease); }
+.pv-buy:hover, .pv-buy:focus-visible { background: var(--lime); color: var(--black); }
+.pv-buy:hover span { transform: translateY(3px); }
+@media (max-width: 1023px) {
+  .pv .pv-buy { order: 9; align-self: stretch; margin: 1.4rem 0 1.2rem; }
+  .pv .pv-meta { order: 10; }
+}
+/* Ficha destacada al llegar desde un botón de compra */
+.vt-card.vt-flash .vt-media { animation: vtFlash 2.2s var(--ease); }
+@keyframes vtFlash { 0%, 60% { box-shadow: 0 0 0 3px var(--lime); } 100% { box-shadow: 0 0 0 3px transparent; } }
+.vt-card { scroll-margin-top: 2rem; }
+/* Botón de compra: alineado con el texto de los atributos (ícono 26px + separaciones + línea) y más pequeño */
+.pv-buy { margin-left: calc(26px + 1.8rem + 1px); min-height: 40px; padding: 0 1.2rem; font-size: 10px; letter-spacing: 0.14em; gap: 0.55rem; }
+@media (max-width: 1023px) { .pv .pv-buy { margin-left: 0; min-height: 42px; } }

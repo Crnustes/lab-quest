@@ -582,6 +582,24 @@
     }));
   }
 
+  /* ---------- Botones de compra → ficha del producto en la vitrina ---------- */
+  function buyLinks() {
+    const tabAll = $('.vt-tabs button[data-cat="all"]');
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-vt]");
+      if (!a) return;
+      const card = document.getElementById("vt-" + a.dataset.vt);
+      if (!card) return;
+      e.preventDefault();
+      if (card.hidden && tabAll) tabAll.click();           // si un filtro la oculta, se muestran todas
+      card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      card.classList.remove("vt-flash"); void card.offsetWidth; card.classList.add("vt-flash");
+      setTimeout(() => card.classList.remove("vt-flash"), 2200);
+      $(".vt-buy", card)?.focus({ preventScroll: true });   // teclado: el foco queda en "Comprar" de esa ficha
+      history.replaceState(null, "", "#vt-" + a.dataset.vt);
+    });
+  }
+
   progress();
   lifestyleParallax();
   looks();
@@ -608,6 +626,7 @@
   frost();
   productViewer();
   vitrinaTabs();
+  buyLinks();
   videoToggles();
   videos();
 })();
