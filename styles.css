@@ -1733,3 +1733,38 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .hero-light.l { background: radial-gradient(16% 62% at 0% 50%, rgba(160,180,204,.42), transparent 100%); }
 .hero-light.r { background: radial-gradient(16% 62% at 100% 50%, rgba(160,180,204,.42), transparent 100%); }
 @keyframes heroLight { from { opacity: 0.45; } to { opacity: 0.8; } }
+
+/* Vitrina: fondo del mismo gris que las fotos de producto (#f2f2f2) */
+.vitrina { background: #f2f2f2; }
+.vitrina .vt-buy { background: transparent; }
+
+/* Hero: relleno lateral con la misma foto desenfocada (sin bordes negros), sin escáner,
+   luces laterales con un leve parpadeo */
+.frost-fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+  filter: grayscale(1) contrast(1.05) brightness(0.85) blur(38px); transform: scale(1.18); pointer-events: none; }
+.hero-scan { display: none; }
+.hero-light { animation: heroFlicker 7s linear infinite; }
+.hero-light.r { animation-duration: 8.3s; animation-delay: -2.6s; }
+@keyframes heroFlicker {
+  0%, 100% { opacity: 0.7; }
+  8% { opacity: 0.74; } 9% { opacity: 0.45; } 10% { opacity: 0.72; } 11.5% { opacity: 0.5; } 13% { opacity: 0.74; }
+  40% { opacity: 0.66; } 55% { opacity: 0.76; }
+  71% { opacity: 0.72; } 72% { opacity: 0.4; } 73.5% { opacity: 0.7; }
+  85% { opacity: 0.68; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-light { animation: none; opacity: 0.7; } }
+@media (max-width: 760px) {
+  .hero-light.l { background: radial-gradient(48% 60% at 0% 50%, rgba(160,180,204,.34), transparent 100%); }
+  .hero-light.r { background: radial-gradient(48% 60% at 100% 50%, rgba(160,180,204,.34), transparent 100%); }
+}
+
+/* =========================================================
+   HERO: foto a todo el ancho (sin relleno ni bordes laterales)
+   ========================================================= */
+.frost-fill { display: none; }
+.frost-base, .frost-sharp { transform: none; }
+@media (min-width: 761px) {
+  /* alto mínimo ~ ancho / 1.75: la foto (3:2) casi no se recorta aunque la ventana sea baja */
+  .hero-campaign .campaign-frame { min-height: max(calc(100svh - var(--gutter) * 1.2 - 64px), 54vw); }
+  .hero-campaign .hero-lockup, .hero-data { bottom: clamp(0.8rem, 1.6vw, 2.2rem); }
+}

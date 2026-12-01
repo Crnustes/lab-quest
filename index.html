@@ -7,7 +7,8 @@
     <meta name="description" content="QUEST[LAB]: diseño, tecnología y funcionalidad para el movimiento diario.">
     <title>QUEST[LAB] — Designed to adapt</title>
     <link rel="stylesheet" href="styles.css">
-  </head>
+    <link rel="preload" as="image" href="assets/fotos/james-campana.webp" fetchpriority="high">
+</head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <filter id="motion-ghost" x="-30%" y="0" width="160%" height="100%"><feGaussianBlur stdDeviation="34 0"/></filter>
@@ -35,8 +36,10 @@
            La foto queda borrosa y una ventana nítida revela la mirada; sigue el cursor. -->
       <section class="hero hero-campaign" id="inicio" aria-labelledby="hero-title">
         <div class="campaign-frame" data-frost>
-          <img class="frost-base" src="assets/fotos/james-campana.jpg" alt="James Rodríguez, fotografía de campaña">
-          <img class="frost-sharp" src="assets/fotos/james-campana.jpg" alt="" aria-hidden="true">
+          <!-- Relleno: la misma foto muy desenfocada ocupa los lados (sin bordes negros) -->
+          <img class="frost-fill" src="assets/fotos/james-campana.webp" alt="" aria-hidden="true" decoding="async">
+          <img class="frost-base" src="assets/fotos/james-campana.webp" fetchpriority="high" decoding="async" alt="James Rodríguez, fotografía de campaña">
+          <img class="frost-sharp" src="assets/fotos/james-campana.webp" decoding="async" alt="" aria-hidden="true">
           <span class="frost-noise" aria-hidden="true"></span>
           <div class="frost-window" aria-hidden="true">
             <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -49,18 +52,17 @@
           <!-- Logo oficial de la colaboración (manual p.2): QUEST[LAB]® • PROJECT James Rodríguez.
                El bloque PROJECT está armado según el manual; reemplazar por el archivo oficial cuando llegue. -->
           <div class="hero-lockup" role="img" aria-label="QUEST LAB, PROJECT James Rodríguez">
-            <img src="assets/brand/quest-lab-wordmark.png" alt="">
+            <img src="assets/brand/quest-lab-wordmark.webp" alt="">
             <span class="lockup-dot" aria-hidden="true"></span>
             <span class="lockup-project" aria-hidden="true"><span><b>PRO</b>JECT</span><span>James Rodríguez</span></span>
             <!-- Versión responsive: logo oficial [LAB] (manual p.3, variación vertical) -->
-            <img class="lockup-lab" src="assets/brand/lab-project-lockup.png" alt="">
+            <img class="lockup-lab" src="assets/brand/lab-project-lockup.webp" alt="">
           </div>
 
           <p class="hero-code left"><span class="lime-dot"></span>LANZAMIENTO 2026</p>
           <p class="hero-code right">Q95 / LAB26</p>
 
-          <!-- Escáner sutil + luces laterales (decorativos) -->
-          <span class="hero-scan" aria-hidden="true"><i></i></span>
+          <!-- Luces laterales (decorativas) -->
           <span class="hero-light l" aria-hidden="true"></span><span class="hero-light r" aria-hidden="true"></span>
 
           <!-- Textos técnicos del manual (textos de apoyo): se "decodifican" al cargar -->
@@ -119,7 +121,7 @@
           <!-- Eslogan: PROVE YOURSELF desde el archivo oficial (manual p.9) + su complemento en JetBrains Mono -->
           <div class="motion-slogan">
             <p class="motion-nothing"><span aria-hidden="true">//</span> NOTHING TO PROVE.</p>
-            <img src="assets/brand/prove-yourself.png" alt="PROVE YOURSELF" width="1822" height="463">
+            <img src="assets/brand/prove-yourself.webp" alt="PROVE YOURSELF" width="1822" height="463">
           </div>
           <div class="wrap motion-ui">
             <div class="kicker"><span>QUEST[LAB] / MOTION</span><span>DESIGNED TO ADAPT.</span></div>
@@ -221,9 +223,9 @@
 
             <article class="pv" id="liquid-form" data-pv="liquid-form">
               <div class="pv-media pv-mosaic">
-                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/liquid-b.jpg" alt="Camisa LIQUID FORM negra" loading="lazy"></div>
-                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/liquid-a.jpg" alt="Camisa LIQUID FORM blanca" loading="lazy"></div>
-                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/liquid-c.jpg" alt="Camisa LIQUID FORM, detalle del cuello" loading="lazy"></div>
+                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/liquid-b.webp" alt="Camisa LIQUID FORM negra" loading="lazy" decoding="async"></div>
+                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/liquid-a.webp" alt="Camisa LIQUID FORM blanca" loading="lazy" decoding="async"></div>
+                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/liquid-c.webp" alt="Camisa LIQUID FORM, detalle del cuello" loading="lazy" decoding="async"></div>
                 <div class="pv-hud" aria-hidden="true">
                   <span class="hud-tag"><i class="lime-dot"></i>QL / SCAN</span>
                   <span class="hud-mode"><b>DAILY MOVEMENT</b><span class="hud-switch"><i></i></span></span>
@@ -245,9 +247,9 @@
 
             <article class="pv is-active" id="helix" data-pv="helix">
               <div class="pv-media pv-mosaic">
-                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/helix-modelo.jpg" alt="Camiseta HELIX negra" loading="lazy"></div>
-                <div class="pv-cell is-video"><video muted autoplay loop playsinline preload="metadata" poster="assets/video/helix-completo.jpg" src="assets/video/helix-completo.mp4"></video></div>
-                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/helix-detalle.jpg" alt="Camiseta HELIX, detalle del bajo con la firma de James Rodríguez" loading="lazy"></div>
+                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/helix-modelo.webp" alt="Camiseta HELIX negra" loading="lazy" decoding="async"></div>
+                <div class="pv-cell is-video"><video muted autoplay loop playsinline preload="none" poster="assets/video/helix-completo.webp" src="assets/video/helix-completo.mp4"></video></div>
+                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/helix-detalle.webp" alt="Camiseta HELIX, detalle del bajo con la firma de James Rodríguez" loading="lazy" decoding="async"></div>
                 <div class="pv-hud" aria-hidden="true">
                   <span class="hud-tag"><i class="lime-dot"></i>QL / SCAN</span>
                   <span class="hud-mode"><b>DAILY MOVEMENT</b><span class="hud-switch"><i></i></span></span>
@@ -270,9 +272,9 @@
 
             <article class="pv" id="pulse" data-pv="pulse">
               <div class="pv-media pv-mosaic">
-                <div class="pv-cell is-main"><video muted autoplay loop playsinline preload="metadata" data-start="0" poster="assets/video/polos-completo.jpg" src="assets/video/polos-completo.mp4"></video></div>
-                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/pulse-modelo.jpg" alt="Polo PULSE negro" loading="lazy"></div>
-                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/pulse-detalle.jpg" alt="Polo PULSE, detalle del cuello y la etiqueta [LAB]" loading="lazy"></div>
+                <div class="pv-cell is-main"><video muted autoplay loop playsinline preload="none" data-start="0" poster="assets/video/polos-completo.webp" src="assets/video/polos-completo.mp4"></video></div>
+                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/pulse-modelo.webp" alt="Polo PULSE negro" loading="lazy" decoding="async"></div>
+                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/pulse-detalle.webp" alt="Polo PULSE, detalle del cuello y la etiqueta [LAB]" loading="lazy" decoding="async"></div>
                 <div class="pv-hud" aria-hidden="true">
                   <span class="hud-tag"><i class="lime-dot"></i>QL / SCAN</span>
                   <span class="hud-mode"><b>DAILY MOVEMENT</b><span class="hud-switch"><i></i></span></span>
@@ -295,9 +297,9 @@
 
             <article class="pv" id="axiom" data-pv="axiom">
               <div class="pv-media pv-mosaic">
-                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/axiom-modelo.jpg" alt="Camiseta AXIOM negra" loading="lazy"></div>
-                <div class="pv-cell is-video"><video muted autoplay loop playsinline preload="metadata" poster="assets/video/axiom-completo.jpg" src="assets/video/axiom-completo.mp4"></video></div>
-                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/axiom-detalle.jpg" alt="Camiseta AXIOM, detalle del cuello" loading="lazy"></div>
+                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/axiom-modelo.webp" alt="Camiseta AXIOM negra" loading="lazy" decoding="async"></div>
+                <div class="pv-cell is-video"><video muted autoplay loop playsinline preload="none" poster="assets/video/axiom-completo.webp" src="assets/video/axiom-completo.mp4"></video></div>
+                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/axiom-detalle.webp" alt="Camiseta AXIOM, detalle del cuello" loading="lazy" decoding="async"></div>
                 <div class="pv-hud" aria-hidden="true">
                   <span class="hud-tag"><i class="lime-dot"></i>QL / SCAN</span>
                   <span class="hud-mode"><b>DAILY MOVEMENT</b><span class="hud-switch"><i></i></span></span>
@@ -320,9 +322,9 @@
 
             <article class="pv" id="drift" data-pv="drift">
               <div class="pv-media pv-mosaic">
-                <div class="pv-cell is-main"><video muted autoplay loop playsinline preload="metadata" poster="assets/video/drift-completo.jpg" src="assets/video/drift-completo.mp4"></video></div>
-                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/drift-modelo.jpg" alt="Camiseta DRIFT negra" loading="lazy"></div>
-                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/drift-detalle.jpg" alt="Camiseta DRIFT, parche [LAB] en la espalda" loading="lazy"></div>
+                <div class="pv-cell is-main"><video muted autoplay loop playsinline preload="none" poster="assets/video/drift-completo.webp" src="assets/video/drift-completo.mp4"></video></div>
+                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/drift-modelo.webp" alt="Camiseta DRIFT negra" loading="lazy" decoding="async"></div>
+                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/drift-detalle.webp" alt="Camiseta DRIFT, parche [LAB] en la espalda" loading="lazy" decoding="async"></div>
                 <div class="pv-hud" aria-hidden="true">
                   <span class="hud-tag"><i class="lime-dot"></i>QL / SCAN</span>
                   <span class="hud-mode"><b>DAILY MOVEMENT</b><span class="hud-switch"><i></i></span></span>
@@ -345,9 +347,9 @@
 
             <article class="pv" id="vector" data-pv="vector">
               <div class="pv-media pv-mosaic">
-                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/vector-modelo.jpg" alt="Pantalón VECTOR negro" loading="lazy"></div>
-                <div class="pv-cell is-video"><video muted autoplay loop playsinline preload="metadata" data-start="0" poster="assets/video/pantalon-completo.jpg" src="assets/video/pantalon-completo.mp4"></video></div>
-                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/vector-detalle.jpg" alt="Pantalón VECTOR, detalle de la pretina [LAB]" loading="lazy"></div>
+                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/vector-modelo.webp" alt="Pantalón VECTOR negro" loading="lazy" decoding="async"></div>
+                <div class="pv-cell is-video"><video muted autoplay loop playsinline preload="none" data-start="0" poster="assets/video/pantalon-completo.webp" src="assets/video/pantalon-completo.mp4"></video></div>
+                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/vector-detalle.webp" alt="Pantalón VECTOR, detalle de la pretina [LAB]" loading="lazy" decoding="async"></div>
                 <div class="pv-hud" aria-hidden="true">
                   <span class="hud-tag"><i class="lime-dot"></i>QL / SCAN</span>
                   <span class="hud-mode"><b>DAILY MOVEMENT</b><span class="hud-switch"><i></i></span></span>
@@ -370,9 +372,9 @@
 
             <article class="pv" id="nimbus" data-pv="nimbus">
               <div class="pv-media pv-mosaic">
-                <div class="pv-cell is-main"><video muted autoplay loop playsinline preload="metadata" data-start="0" poster="assets/video/chaqueta-completo.jpg" src="assets/video/chaqueta-completo.mp4"></video></div>
-                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/nimbus-modelo.jpg" alt="Chaqueta NIMBUS gris con capucha" loading="lazy"></div>
-                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/nimbus-detalle.jpg" alt="Chaqueta NIMBUS, emblema James Rodríguez" loading="lazy"></div>
+                <div class="pv-cell is-main"><video muted autoplay loop playsinline preload="none" data-start="0" poster="assets/video/chaqueta-completo.webp" src="assets/video/chaqueta-completo.mp4"></video></div>
+                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/nimbus-modelo.webp" alt="Chaqueta NIMBUS gris con capucha" loading="lazy" decoding="async"></div>
+                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/nimbus-detalle.webp" alt="Chaqueta NIMBUS, emblema James Rodríguez" loading="lazy" decoding="async"></div>
                 <div class="pv-hud" aria-hidden="true">
                   <span class="hud-tag"><i class="lime-dot"></i>QL / SCAN</span>
                   <span class="hud-mode"><b>DAILY MOVEMENT</b><span class="hud-switch"><i></i></span></span>
@@ -420,22 +422,22 @@
               <div class="pv-cell is-main">
                 <!-- Escáner: la capa "scan" está alineada con la foto y se revela en la franja -->
                 <div class="scanner" data-scanner>
-                  <img class="scan-base" src="assets/producto/quanta-scan-base.jpg" alt="Quanta Trail, par de tenis" loading="lazy">
-                  <img class="scan-layer" src="assets/producto/quanta-scan-layer.jpg" alt="" aria-hidden="true" loading="lazy">
+                  <img class="scan-base" src="assets/producto/quanta-scan-base.webp" alt="Quanta Trail, par de tenis" loading="lazy" decoding="async">
+                  <img class="scan-layer" src="assets/producto/quanta-scan-layer.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
                   <span class="scan-line" aria-hidden="true"><b data-scan-readout>SCAN 000%</b></span>
                   <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
                   <span class="scanner-tag">MUEVE EL CURSOR PARA ESCANEAR</span>
                 </div>
               </div>
-              <div class="pv-cell is-video"><video data-autoplay muted loop playsinline preload="none" poster="assets/video/quanta-trail.jpg" src="assets/video/quanta-trail.mp4"></video></div>
+              <div class="pv-cell is-video"><video data-autoplay muted loop playsinline preload="none" poster="assets/video/quanta-trail.webp" src="assets/video/quanta-trail.mp4"></video></div>
               <div class="pv-cell is-detail">
 
                 <!-- Galería X-Ray: carrusel en la misma tarjeta con las radiografías oficiales del Quanta Trail -->
                 <figure class="xray-official" data-xgallery>
-                  <img class="xg-slide is-active" src="assets/producto/quanta-xray.jpg" alt="Vista de rayos X del Quanta Trail" loading="lazy">
-                  <img class="xg-slide" src="assets/producto/quanta-xray-apilados.jpg" alt="Par de Quanta Trail apilados en rayos X" loading="lazy">
-                  <img class="xg-slide" src="assets/producto/quanta-xray-par.jpg" alt="Par de Quanta Trail de frente en rayos X" loading="lazy">
-                  <img class="xg-slide" src="assets/producto/quanta-xray-talon.jpg" alt="Talón del Quanta Trail en rayos X" loading="lazy">
+                  <img class="xg-slide is-active" src="assets/producto/quanta-xray.webp" alt="Vista de rayos X del Quanta Trail" loading="lazy" decoding="async">
+                  <img class="xg-slide" src="assets/producto/quanta-xray-apilados.webp" alt="Par de Quanta Trail apilados en rayos X" loading="lazy" decoding="async">
+                  <img class="xg-slide" src="assets/producto/quanta-xray-par.webp" alt="Par de Quanta Trail de frente en rayos X" loading="lazy" decoding="async">
+                  <img class="xg-slide" src="assets/producto/quanta-xray-talon.webp" alt="Talón del Quanta Trail en rayos X" loading="lazy" decoding="async">
                   <div class="scan-nav">
                     <button type="button" data-xg-prev aria-label="Foto anterior">←</button>
                     <span data-xg-count>01 / 04</span>
@@ -482,31 +484,31 @@
           <div class="looks-grid">
             <!-- Foto principal: se revela por franjas al hacer scroll + estela de movimiento -->
             <figure class="look look-main" data-look-stripes>
-              <img class="look-img" src="assets/fotos/james-retrato.jpg" alt="James Rodríguez con chaqueta, primer plano" loading="lazy">
-              <img class="look-ghost" src="assets/fotos/james-retrato.jpg" alt="" aria-hidden="true" loading="lazy">
+              <img class="look-img" src="assets/fotos/james-retrato.webp" alt="James Rodríguez con chaqueta, primer plano" loading="lazy" decoding="async">
+              <img class="look-ghost" src="assets/fotos/james-retrato.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <span class="look-grain" aria-hidden="true"></span>
               <figcaption data-provisional><span>LOOK 01</span><span>NIMBUS</span></figcaption>
             </figure>
 
             <!-- Fotos secundarias: entran borrosas y se enfocan; al pasar el cursor, estela de movimiento -->
             <figure class="look reveal">
-              <img class="look-img" src="assets/fotos/james-look-01.jpg" alt="James Rodríguez con camiseta blanca" loading="lazy">
-              <img class="look-ghost" src="assets/fotos/james-look-01.jpg" alt="" aria-hidden="true" loading="lazy">
+              <img class="look-img" src="assets/fotos/james-look-01.webp" alt="James Rodríguez con camiseta blanca" loading="lazy" decoding="async">
+              <img class="look-ghost" src="assets/fotos/james-look-01.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <figcaption data-provisional><span>LOOK 02</span><span>AXIOM</span></figcaption>
             </figure>
             <figure class="look reveal">
-              <img class="look-img" src="assets/fotos/james-look-02.jpg" alt="James Rodríguez con chaqueta gris" loading="lazy">
-              <img class="look-ghost" src="assets/fotos/james-look-02.jpg" alt="" aria-hidden="true" loading="lazy">
+              <img class="look-img" src="assets/fotos/james-look-02.webp" alt="James Rodríguez con chaqueta gris" loading="lazy" decoding="async">
+              <img class="look-ghost" src="assets/fotos/james-look-02.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <figcaption data-provisional><span>LOOK 03</span><span>NIMBUS</span></figcaption>
             </figure>
             <figure class="look reveal">
-              <img class="look-img" src="assets/fotos/james-look-04.jpg" alt="James Rodríguez con polo negra" loading="lazy">
-              <img class="look-ghost" src="assets/fotos/james-look-04.jpg" alt="" aria-hidden="true" loading="lazy">
+              <img class="look-img" src="assets/fotos/james-look-04.webp" alt="James Rodríguez con polo negra" loading="lazy" decoding="async">
+              <img class="look-ghost" src="assets/fotos/james-look-04.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <figcaption data-provisional><span>LOOK 04</span><span>PULSE</span></figcaption>
             </figure>
             <figure class="look reveal">
-              <img class="look-img" src="assets/fotos/james-look-05.jpg" alt="James Rodríguez con prenda negra de cuello" loading="lazy">
-              <img class="look-ghost" src="assets/fotos/james-look-05.jpg" alt="" aria-hidden="true" loading="lazy">
+              <img class="look-img" src="assets/fotos/james-look-05.webp" alt="James Rodríguez con prenda negra de cuello" loading="lazy" decoding="async">
+              <img class="look-ghost" src="assets/fotos/james-look-05.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <figcaption data-provisional><span>LOOK 05</span><span>PULSE</span></figcaption>
             </figure>
           </div>
@@ -626,7 +628,7 @@
           <!-- NOMBRES DE PRENDA PROVISIONALES (data-provisional): confirmar con el cliente qué prenda es cada foto. -->
           <div class="ls-grid ls-grid-5">
             <figure class="ls-item ls-m1 reveal">
-              <img src="assets/fotos/lifestyle-m1.jpg" alt="Camisa blanca caminando, vista desde arriba" loading="lazy">
+              <img src="assets/fotos/lifestyle-m1.webp" alt="Camisa blanca caminando, vista desde arriba" loading="lazy" decoding="async">
               <span class="ls-idx" aria-hidden="true">01</span>
               <figcaption><span>CAMISA // LIQUID FORM</span><span>EN MOVIMIENTO</span></figcaption>
             </figure>
@@ -644,25 +646,25 @@
             </div>
 
             <figure class="ls-item ls-m2 reveal">
-              <img src="assets/fotos/lifestyle-m2.jpg" alt="Polo subiendo la escalera del metro" loading="lazy">
+              <img src="assets/fotos/lifestyle-m2.webp" alt="Polo subiendo la escalera del metro" loading="lazy" decoding="async">
               <span class="ls-idx" aria-hidden="true">02</span>
               <figcaption><span>POLO // PULSE</span><span>TRAYECTO</span></figcaption>
             </figure>
 
             <figure class="ls-item ls-m3 reveal">
-              <img src="assets/fotos/lifestyle-m3.jpg" alt="Camiseta gris con movimiento al frente" loading="lazy">
+              <img src="assets/fotos/lifestyle-m3.webp" alt="Camiseta gris con movimiento al frente" loading="lazy" decoding="async">
               <span class="ls-idx" aria-hidden="true">03</span>
               <figcaption data-provisional><span>CAMISETA // HELIX</span><span>RUTINA</span></figcaption>
             </figure>
 
             <figure class="ls-item ls-m4 reveal">
-              <img src="assets/fotos/lifestyle-m4.jpg" alt="Camisa blanca entre personas en movimiento" loading="lazy" style="object-position: 50% 45%">
+              <img src="assets/fotos/lifestyle-m4.webp" alt="Camisa blanca entre personas en movimiento" loading="lazy" style="object-position: 50% 45%">
               <span class="ls-idx" aria-hidden="true">04</span>
               <figcaption><span>CAMISA // LIQUID FORM</span><span>CIUDAD</span></figcaption>
             </figure>
 
             <figure class="ls-item ls-m5 reveal">
-              <img src="assets/fotos/lifestyle-m5.jpg" alt="Polo frente al tren en movimiento" loading="lazy" style="object-position: 50% 35%">
+              <img src="assets/fotos/lifestyle-m5.webp" alt="Polo frente al tren en movimiento" loading="lazy" style="object-position: 50% 35%">
               <span class="ls-idx" aria-hidden="true">05</span>
               <figcaption><span>POLO // PULSE</span><span>TRANSPORTE</span></figcaption>
             </figure>
@@ -697,49 +699,49 @@
 
           <div class="vt-grid" id="vt-grid">
             <article class="vt-card reveal" id="vt-liquid-form" data-key="liquid-form" data-sizes="S M L XL" data-cat="camisa">
-              <div class="vt-media vt-gallery"><img src="assets/vitrina/liquid-form-019-5.jpg" alt="LIQUID FORM negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/liquid-form-019-6.jpg" alt="LIQUID FORM negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/liquid-form-018-5.jpg" alt="LIQUID FORM blanco" loading="lazy" data-color="BLANCO"><img src="assets/vitrina/liquid-form-018-6.jpg" alt="LIQUID FORM blanco" loading="lazy" data-color="BLANCO"><img src="assets/vitrina/liquid-form-018-7.jpg" alt="LIQUID FORM blanco" loading="lazy" data-color="BLANCO"><span class="vt-badge">NUEVO PRODUCTO</span></div>
+              <div class="vt-media vt-gallery"><img src="assets/vitrina/liquid-form-019-5.webp" alt="LIQUID FORM negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/liquid-form-019-6.webp" alt="LIQUID FORM negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/liquid-form-018-5.webp" alt="LIQUID FORM blanco" loading="lazy" data-color="BLANCO"><img src="assets/vitrina/liquid-form-018-6.webp" alt="LIQUID FORM blanco" loading="lazy" data-color="BLANCO"><img src="assets/vitrina/liquid-form-018-7.webp" alt="LIQUID FORM blanco" loading="lazy" data-color="BLANCO"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">CAMISA</p><h3>LIQUID FORM</h3><p class="vt-sub">Camisa · slim, manga larga</p>
               <p class="vt-price">Precio por confirmar</p>
               <a class="vt-buy" href="#" data-open="liquid-form">COMPRAR</a>
             </article>
             <article class="vt-card reveal" id="vt-helix" data-key="helix" data-sizes="S M L XL" data-cat="camisetas">
-              <div class="vt-media vt-gallery"><img src="assets/vitrina/helix-019-5.jpg" alt="HELIX negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/helix-019-6.jpg" alt="HELIX negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/helix-083-4.jpg" alt="HELIX azul navy" loading="lazy" data-color="AZUL NAVY"><img src="assets/vitrina/helix-083-5.jpg" alt="HELIX azul navy" loading="lazy" data-color="AZUL NAVY"><img src="assets/vitrina/helix-593-4.jpg" alt="HELIX marfil" loading="lazy" data-color="MARFIL"><img src="assets/vitrina/helix-593-5.jpg" alt="HELIX marfil" loading="lazy" data-color="MARFIL"><span class="vt-badge">NUEVO PRODUCTO</span></div>
+              <div class="vt-media vt-gallery"><img src="assets/vitrina/helix-019-5.webp" alt="HELIX negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/helix-019-6.webp" alt="HELIX negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/helix-083-4.webp" alt="HELIX azul navy" loading="lazy" data-color="AZUL NAVY"><img src="assets/vitrina/helix-083-5.webp" alt="HELIX azul navy" loading="lazy" data-color="AZUL NAVY"><img src="assets/vitrina/helix-593-4.webp" alt="HELIX marfil" loading="lazy" data-color="MARFIL"><img src="assets/vitrina/helix-593-5.webp" alt="HELIX marfil" loading="lazy" data-color="MARFIL"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">CAMISETA</p><h3>HELIX</h3><p class="vt-sub">Camiseta · slim, algodón y viscosa</p>
               <p class="vt-price">Precio por confirmar</p>
               <a class="vt-buy" href="#" data-open="helix">COMPRAR</a>
             </article>
             <article class="vt-card reveal" id="vt-axiom" data-key="axiom" data-sizes="S M L XL" data-cat="camisetas">
-              <div class="vt-media vt-gallery"><img src="assets/vitrina/axiom-019-3.jpg" alt="AXIOM negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/axiom-019-4.jpg" alt="AXIOM negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/axiom-018-5.jpg" alt="AXIOM blanco" loading="lazy" data-color="BLANCO"><img src="assets/vitrina/axiom-018-6.jpg" alt="AXIOM blanco" loading="lazy" data-color="BLANCO"><img src="assets/vitrina/axiom-036-1.jpg" alt="AXIOM gris" loading="lazy" data-color="GRIS"><img src="assets/vitrina/axiom-036-2.jpg" alt="AXIOM gris" loading="lazy" data-color="GRIS"><span class="vt-badge">NUEVO PRODUCTO</span></div>
+              <div class="vt-media vt-gallery"><img src="assets/vitrina/axiom-019-3.webp" alt="AXIOM negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/axiom-019-4.webp" alt="AXIOM negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/axiom-018-5.webp" alt="AXIOM blanco" loading="lazy" data-color="BLANCO"><img src="assets/vitrina/axiom-018-6.webp" alt="AXIOM blanco" loading="lazy" data-color="BLANCO"><img src="assets/vitrina/axiom-036-1.webp" alt="AXIOM gris" loading="lazy" data-color="GRIS"><img src="assets/vitrina/axiom-036-2.webp" alt="AXIOM gris" loading="lazy" data-color="GRIS"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">CAMISETA</p><h3>AXIOM</h3><p class="vt-sub">Camiseta · regular, algodón y elastano</p>
               <p class="vt-price">Precio por confirmar</p>
               <a class="vt-buy" href="#" data-open="axiom">COMPRAR</a>
             </article>
             <article class="vt-card reveal" id="vt-drift" data-key="drift" data-sizes="S M L XL" data-cat="camisetas">
-              <div class="vt-media vt-gallery"><img src="assets/vitrina/drift-019-4.jpg" alt="DRIFT negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/drift-019-5.jpg" alt="DRIFT negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/drift-022-4.jpg" alt="DRIFT arena" loading="lazy" data-color="ARENA"><img src="assets/vitrina/drift-022-5.jpg" alt="DRIFT arena" loading="lazy" data-color="ARENA"><img src="assets/vitrina/drift-593-4.jpg" alt="DRIFT marfil" loading="lazy" data-color="MARFIL"><span class="vt-badge">NUEVO PRODUCTO</span></div>
+              <div class="vt-media vt-gallery"><img src="assets/vitrina/drift-019-4.webp" alt="DRIFT negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/drift-019-5.webp" alt="DRIFT negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/drift-022-4.webp" alt="DRIFT arena" loading="lazy" data-color="ARENA"><img src="assets/vitrina/drift-022-5.webp" alt="DRIFT arena" loading="lazy" data-color="ARENA"><img src="assets/vitrina/drift-593-4.webp" alt="DRIFT marfil" loading="lazy" data-color="MARFIL"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">CAMISETA</p><h3>DRIFT</h3><p class="vt-sub">Camiseta · loose, algodón peach</p>
               <p class="vt-price">Precio por confirmar</p>
               <a class="vt-buy" href="#" data-open="drift">COMPRAR</a>
             </article>
             <article class="vt-card reveal" id="vt-pulse" data-key="pulse" data-sizes="S M L XL" data-cat="polo">
-              <div class="vt-media vt-gallery"><img src="assets/vitrina/pulse-019-5.jpg" alt="PULSE negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/pulse-019-6.jpg" alt="PULSE negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/pulse-036-4.jpg" alt="PULSE gris" loading="lazy" data-color="GRIS"><img src="assets/vitrina/pulse-036-5.jpg" alt="PULSE gris" loading="lazy" data-color="GRIS"><span class="vt-badge">NUEVO PRODUCTO</span></div>
+              <div class="vt-media vt-gallery"><img src="assets/vitrina/pulse-019-5.webp" alt="PULSE negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/pulse-019-6.webp" alt="PULSE negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/pulse-036-4.webp" alt="PULSE gris" loading="lazy" data-color="GRIS"><img src="assets/vitrina/pulse-036-5.webp" alt="PULSE gris" loading="lazy" data-color="GRIS"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">POLO</p><h3>PULSE</h3><p class="vt-sub">Polo · slim, poliéster y elastano</p>
               <p class="vt-price">Precio por confirmar</p>
               <a class="vt-buy" href="#" data-open="pulse">COMPRAR</a>
             </article>
             <article class="vt-card reveal" id="vt-vector" data-key="vector" data-sizes="30 32 34 36 38" data-cat="pantalon">
-              <div class="vt-media vt-gallery"><img src="assets/vitrina/vector-019-6.jpg" alt="VECTOR negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/vector-019-7.jpg" alt="VECTOR negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/vector-022-3.jpg" alt="VECTOR arena" loading="lazy" data-color="ARENA"><img src="assets/vitrina/vector-022-4.jpg" alt="VECTOR arena" loading="lazy" data-color="ARENA"><img src="assets/vitrina/vector-036-5.jpg" alt="VECTOR gris" loading="lazy" data-color="GRIS"><img src="assets/vitrina/vector-036-6.jpg" alt="VECTOR gris" loading="lazy" data-color="GRIS"><span class="vt-badge">NUEVO PRODUCTO</span></div>
+              <div class="vt-media vt-gallery"><img src="assets/vitrina/vector-019-6.webp" alt="VECTOR negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/vector-019-7.webp" alt="VECTOR negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/vector-022-3.webp" alt="VECTOR arena" loading="lazy" data-color="ARENA"><img src="assets/vitrina/vector-022-4.webp" alt="VECTOR arena" loading="lazy" data-color="ARENA"><img src="assets/vitrina/vector-036-5.webp" alt="VECTOR gris" loading="lazy" data-color="GRIS"><img src="assets/vitrina/vector-036-6.webp" alt="VECTOR gris" loading="lazy" data-color="GRIS"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">PANTALÓN</p><h3>VECTOR</h3><p class="vt-sub">Pantalón · modern slim</p>
               <p class="vt-price">Precio por confirmar</p>
               <a class="vt-buy" href="#" data-open="vector">COMPRAR</a>
             </article>
             <article class="vt-card reveal" id="vt-nimbus" data-key="nimbus" data-sizes="S M L XL" data-cat="chaqueta">
-              <div class="vt-media vt-gallery"><img src="assets/vitrina/nimbus-019-6.jpg" alt="NIMBUS negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/nimbus-019-7.jpg" alt="NIMBUS negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/nimbus-036-7.jpg" alt="NIMBUS gris" loading="lazy" data-color="GRIS"><img src="assets/vitrina/nimbus-036-8.jpg" alt="NIMBUS gris" loading="lazy" data-color="GRIS"><span class="vt-badge">NUEVO PRODUCTO</span></div>
+              <div class="vt-media vt-gallery"><img src="assets/vitrina/nimbus-019-6.webp" alt="NIMBUS negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/nimbus-019-7.webp" alt="NIMBUS negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/nimbus-036-7.webp" alt="NIMBUS gris" loading="lazy" data-color="GRIS"><img src="assets/vitrina/nimbus-036-8.webp" alt="NIMBUS gris" loading="lazy" data-color="GRIS"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">CHAQUETA</p><h3>NIMBUS</h3><p class="vt-sub">Chaqueta impermeable · slim</p>
               <p class="vt-price">Precio por confirmar</p>
               <a class="vt-buy" href="#" data-open="nimbus">COMPRAR</a>
             </article>
             <article class="vt-card reveal" id="vt-quanta-trail" data-key="quanta-trail" data-sizes="39 40 41 42 43 44" data-cat="calzado">
-              <div class="vt-media"><img src="assets/vitrina/vt-quanta.jpg" alt="Zapatillas QUANTA TRAIL (foto de catálogo provisional)" loading="lazy"><span class="vt-badge">NUEVO PRODUCTO</span></div>
+              <div class="vt-media"><img src="assets/vitrina/vt-quanta.webp" alt="Zapatillas QUANTA TRAIL (foto de catálogo provisional)" loading="lazy" decoding="async"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">CALZADO</p><h3>QUANTA TRAIL</h3><p class="vt-sub">Zapatillas trail</p>
               <p class="vt-price">Precio por confirmar</p>
               <a class="vt-buy" href="#" data-open="quanta-trail">COMPRAR</a>
@@ -755,8 +757,8 @@
           <h2 id="banner-title" class="visually-hidden">QUEST[LAB] · PROJECT James Rodríguez</h2>
           <!-- Valla oficial de la campaña (Impresión valla real 16,1x6 m.ai), sin la dirección web -->
           <picture>
-            <source media="(max-width: 760px)" srcset="assets/fotos/valla-james-movil.jpg">
-            <img class="banner-valla" src="assets/fotos/valla-james.jpg" srcset="assets/fotos/valla-james-1600.jpg 1600w, assets/fotos/valla-james.jpg 3200w" sizes="100vw"
+            <source media="(max-width: 760px)" srcset="assets/fotos/valla-james-movil.webp">
+            <img class="banner-valla" src="assets/fotos/valla-james.webp" srcset="assets/fotos/valla-james-1600.webp 1600w, assets/fotos/valla-james.webp 3200w" sizes="100vw"
                alt="Valla QUEST[LAB] · PROJECT James Rodríguez: James mira hacia arriba con chaqueta, junto al logo QUEST[LAB]" loading="lazy" width="3200" height="1198">
           </picture>
         </div>

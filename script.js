@@ -774,38 +774,37 @@
     setInterval(() => { if (!document.hidden && scrollY < innerHeight) run(els[(Math.random() * els.length) | 0]); }, 3200);
   }
 
-  /* ---------- Hero: foto completa (sin cortar la cabeza) y logo [LAB] debajo del mentón ----------
-     La foto ocupa todo el alto del marco. Si el marco es más ancho que la foto, sobra espacio negro a los lados
-     y los bordes de la foto se funden con el negro; si es más angosto (celular), se recortan solo los lados.
-     Posiciones medidas en la foto (fracción del alto): mentón 0.735, ojos 0.40. */
+  /* ---------- Hero: la foto ocupa todo el marco (sin bordes a los lados) y nunca corta la cabeza ----------
+     La foto cubre el marco y se ancla arriba (pelo a 0.012 del alto); lo que sobra se recorta abajo.
+     El marco tiene un alto mínimo proporcional a su ancho (CSS) para que el recorte sea pequeño.
+     Posiciones medidas en la foto (fracción del alto): pelo 0.012, ojos 0.40, mentón 0.735. */
   function heroFit() {
     const frame = $(".campaign-frame"), imgs = $$(".frost-base, .frost-sharp"), logo = $(".hero-lockup"), lab = $(".lockup-lab");
     if (!frame || !imgs.length) return;
-    const CHIN = 0.735, EYES = 0.40, GAP = 14;
+    const HAIR = 0.012, CHIN = 0.735, EYES = 0.40, GAP = 12;
     const fit = () => {
       const img = imgs[0];
       if (!img.naturalWidth) return;
-      const W = frame.clientWidth, H = frame.clientHeight, ar = img.naturalWidth / img.naturalHeight;
-      const wide = W / H >= ar;                    // sobra ancho → foto completa con negro a los lados
-      const rw = wide ? H * ar : W;
-      const L = wide ? ((W - rw) / 2 / W) * 100 : 0, R = 100 - L, F = wide ? Math.min(12, (rw / W) * 100 * 0.14) : 0;
-      const mask = wide ? `linear-gradient(90deg, transparent ${L.toFixed(2)}%, #000 ${(L + F).toFixed(2)}%, #000 ${(R - F).toFixed(2)}%, transparent ${R.toFixed(2)}%)` : "none";
+      const W = frame.clientWidth, H = frame.clientHeight;
+      const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), rh = img.naturalHeight * s;
+      // recorte vertical: lo mínimo arriba (solo el aire sobre el pelo), el resto abajo
+      const extra = Math.max(0, rh - H), py = extra > 1 ? Math.min(1, (HAIR * rh) / extra) * 0.9 : 0;
+      const off = -extra * py;
       imgs.forEach((im) => {
-        im.style.objectFit = wide ? "contain" : "cover";
-        im.style.objectPosition = wide ? "50% 0%" : "58% 0%";
-        im.style.webkitMaskImage = im.style.maskImage = mask;
+        im.style.objectFit = "cover";
+        im.style.objectPosition = `${W / H < 1 ? 58 : 50}% ${(py * 100).toFixed(2)}%`;
+        im.style.webkitMaskImage = im.style.maskImage = "none";
       });
-      // la foto ocupa todo el alto en ambos casos: mentón y ojos son fracciones directas del marco
-      const chin = CHIN * H;
+      const chin = off + CHIN * rh;
       if (logo && lab) {
         lab.style.width = "";
         const ratio = lab.naturalHeight && lab.naturalWidth ? lab.naturalHeight / lab.naturalWidth : 0.25;
         const bottom = parseFloat(getComputedStyle(logo).bottom) || 0;
         const avail = H - bottom - GAP - chin;
-        if (avail < lab.getBoundingClientRect().width * ratio) lab.style.width = Math.max(140, avail / ratio) + "px";
+        if (avail < lab.getBoundingClientRect().width * ratio) lab.style.width = Math.max(150, avail / ratio) + "px";
       }
-      window.__heroEyes = EYES;
-      frame.dataset.chin = CHIN.toFixed(3);
+      window.__heroEyes = Math.min(0.6, Math.max(0.2, (off + EYES * rh) / H));
+      frame.dataset.chin = (chin / H).toFixed(3);
     };
     const ready = () => { fit(); dispatchEvent(new Event("hero-fit")); };
     imgs.concat(lab ? [lab] : []).forEach((im) => { if (!im.complete) im.addEventListener("load", ready, { once: true }); });
