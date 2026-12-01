@@ -8,6 +8,7 @@
     <title>QUEST[LAB] — Designed to adapt</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preload" as="image" href="assets/fotos/james-campana.webp" fetchpriority="high">
+  <script>document.documentElement.classList.add("hero-anim");setTimeout(function(){document.documentElement.classList.add("hero-ready")},4500)</script>
 </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -43,8 +44,8 @@
           <span class="frost-noise" aria-hidden="true"></span>
           <div class="frost-window" aria-hidden="true">
             <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-            <p class="frost-text top"><span class="hl">//</span> NOTHING TO PROVE.</p>
-            <p class="frost-text bottom">PROVE YOURSELF.</p>
+            <p class="frost-text top"><span class="hl">//</span> <span data-type>NOTHING TO PROVE.</span></p>
+            <p class="frost-text bottom"><span data-type>PROVE YOURSELF.</span></p>
           </div>
 
           <h1 id="hero-title" class="visually-hidden">QUEST[LAB] · PROJECT James Rodríguez. Prove yourself.</h1>
@@ -82,13 +83,20 @@
             <p data-decode>03°25'49"N / 076°31'11"W</p>
             <p class="hd-dim"><span data-decode>QLAB.2026 / EST.1995</span><br><span data-decode>FEEL / MOTION / PROTECTION</span><br><span data-decode>FUNCTION IS PART OF THE FORM.</span></p>
             <p class="hd-dim" data-decode>Q95 / LAB</p>
+            <div class="hd-load" aria-hidden="true">
+              <p><span data-decode>// PROJECT JAMES RODRÍGUEZ.</span> <b class="hd-load-state">LOADING.</b></p>
+              <p class="hd-bar"><i></i><span class="hd-pct">000%</span></p>
+            </div>
           </div>
           <div class="hero-data right" aria-hidden="true">
-            <div class="hd-scale"><span>00</span><span>95</span><i></i></div>
+            <div class="hd-load" aria-hidden="true">
+              <p><span data-decode>// PROJECT JAMES RODRÍGUEZ.</span> <b class="hd-load-state">LOADING.</b></p>
+              <p class="hd-bar"><i></i><span class="hd-pct">000%</span></p>
+            </div>
             <p><span data-decode>Q95 / LAB26</span><br><span data-decode>APPLICATION: DAILY MOVEMENT</span><br><span data-decode>DESIGNED TO ADAPT</span></p>
             <p class="hd-strong" data-decode>PROTECTION / FEEL / MOTION</p>
             <p class="hd-dim" data-decode>FUNCTION IS PART OF THE FORM.</p>
-            <div class="hd-scale big"><span>00</span><span>95</span><i></i></div>
+            <div class="hd-scale big"><span>00</span><span data-count>95</span><i></i></div>
             <p class="hd-mid"><span data-decode>SYS.1995 / MODULE:</span><br><span data-decode>LAB_2026</span></p>
           </div>
 

@@ -750,28 +750,64 @@
     paintCart();
   }
 
-  /* ---------- Hero: textos técnicos que se decodifican (y uno se re-decodifica de vez en cuando) ---------- */
+  /* ---------- Hero: textos que se escriben letra a letra (referente Undergold) ----------
+     Cada bloque escribe sus líneas en orden, con un cursor de bloque; la línea de carga llena su barra
+     a saltos (9 → 52 → 71 → 97 → 100 %), el contador va de 00 a 95 y al terminar aparece el botón. */
   function heroDecode() {
-    const els = $$("[data-decode]");
-    if (!els.length) return;
-    const CH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/[]_.:+-";
-    const run = (el, delay = 0) => {
-      const txt = el.dataset.txt || (el.dataset.txt = el.textContent);
-      if (reduceMotion) { el.textContent = txt; return; }
-      const start = performance.now() + delay, dur = 650 + txt.length * 22;
-      (function step(now) {
-        const p = (now - start) / dur;
-        if (p < 0) { el.textContent = txt.replace(/\S/g, " "); return requestAnimationFrame(step); }
-        if (p >= 1) { el.textContent = txt; return; }
-        const n = Math.floor(p * txt.length);
-        el.textContent = txt.slice(0, n) + txt.slice(n).replace(/\S/g, () => (Math.random() < 0.55 ? CH[(Math.random() * CH.length) | 0] : " "));
-        requestAnimationFrame(step);
-      })(performance.now());
-    };
-    els.forEach((el, k) => run(el, 500 + k * 90));
-    if (reduceMotion) return;
-    // de vez en cuando una línea vuelve a decodificarse (muy sutil)
-    setInterval(() => { if (!document.hidden && scrollY < innerHeight) run(els[(Math.random() * els.length) | 0]); }, 3200);
+    const root = document.documentElement;
+    const done = () => root.classList.add("hero-ready");
+    const lines = $$("[data-decode], [data-type]");
+    lines.forEach((el) => { el.dataset.txt = el.textContent; });
+    if (reduceMotion) { $$(".hd-load").forEach((l) => setLoad(l, 1)); setCount(95); done(); return; }
+
+    const CPS = 46;                                          // caracteres por segundo
+    const type = (el, at) => new Promise((res) => {
+      const txt = el.dataset.txt;
+      el.textContent = "";
+      setTimeout(() => {
+        el.classList.add("is-typing");
+        let n = 0;
+        const iv = setInterval(() => {
+          n += 1 + (Math.random() < 0.25 ? 1 : 0);           // ritmo irregular, como una terminal
+          el.textContent = txt.slice(0, n);
+          if (n >= txt.length) { clearInterval(iv); el.textContent = txt; el.classList.remove("is-typing"); res(); }
+        }, 1000 / CPS);
+      }, at);
+    });
+    // bloques que escriben en paralelo; dentro de cada bloque, una línea tras otra
+    const groups = [".frost-window", ".hero-data.left", ".hero-data.right", ".hero-data-m"]
+      .map((sel, g) => ({ el: $(sel), delay: [250, 650, 900, 650][g] })).filter((g) => g.el);
+    groups.forEach(({ el, delay }) => {
+      const ls = $$("[data-decode], [data-type]", el);
+      ls.forEach((l) => (l.textContent = ""));
+      ls.reduce((p, l) => p.then(() => type(l, 0)), new Promise((r) => setTimeout(r, delay)))
+        .then(() => { const last = ls[ls.length - 1]; if (last && !last.closest(".hd-load")) last.classList.add("hd-caret"); });
+    });
+
+    // línea de carga + contador
+    const loads = $$(".hd-load");
+    const steps = [[0, 0], [380, 0.09], [900, 0.52], [1350, 0.71], [1900, 0.97], [2350, 1]];
+    const t0 = performance.now() + 900;
+    (function tick(now) {
+      const t = now - t0;
+      let p = 0;
+      for (let i = 0; i < steps.length - 1; i++) {
+        const [ta, pa] = steps[i], [tb, pb] = steps[i + 1];
+        if (t >= ta && t < tb) p = pa + (pb - pa) * Math.min(1, ((t - ta) / (tb - ta)) * 1.6);   // sube y se detiene
+        if (t >= tb) p = pb;
+      }
+      loads.forEach((l) => setLoad(l, p));
+      setCount(Math.round(p * 95));
+      if (p < 1) requestAnimationFrame(tick); else { loads.forEach((l) => setLoad(l, 1)); setTimeout(done, 200); }
+    })(performance.now());
+
+    function setLoad(l, p) {
+      l.style.setProperty("--p", p.toFixed(3));
+      $(".hd-pct", l).textContent = String(Math.round(p * 100)).padStart(3, "0") + "%";
+      const st = $(".hd-load-state", l);
+      if (p >= 1 && st.textContent !== "READY.") { st.textContent = "READY."; l.classList.add("is-ready"); }
+    }
+    function setCount(n) { $$("[data-count]").forEach((c) => (c.textContent = String(n).padStart(2, "0"))); }
   }
 
   /* ---------- Hero: la foto ocupa todo el marco (sin bordes a los lados) y nunca corta la cabeza ----------
