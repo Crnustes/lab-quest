@@ -59,10 +59,41 @@
           <p class="hero-code left"><span class="lime-dot"></span>LANZAMIENTO 2026</p>
           <p class="hero-code right">Q95 / LAB26</p>
 
+          <!-- Escáner sutil + luces laterales (decorativos) -->
+          <span class="hero-scan" aria-hidden="true"><i></i></span>
+          <span class="hero-light l" aria-hidden="true"></span><span class="hero-light r" aria-hidden="true"></span>
+
+          <!-- Textos técnicos del manual (textos de apoyo): se "decodifican" al cargar -->
+          <div class="hero-data left" aria-hidden="true">
+            <p class="hd-brand" data-decode>QUEST[LAB]®</p>
+            <p data-decode>03°25'49"N / 076°31'11"W</p>
+            <p class="hd-dim"><span data-decode>QLAB.2026 / EST.1995</span><br><span data-decode>+PROTOCOL: OBSERVE / TEST / REFINE</span><br><span data-decode>FUNCTION IS PART OF THE FORM.</span></p>
+            <p class="hd-dim" data-decode>Q95 / LAB</p>
+            <div class="hd-target">
+              <svg viewBox="0 0 100 100"><path d="M10 4H4v92h6M90 4h6v92h-6"/><circle cx="50" cy="50" r="27"/><path d="M50 18v64M18 50h64"/></svg>
+              <p><span data-decode>QUEST[LAB] / 2026</span><br><span data-decode>03°25'49"N / 076°31'11"W</span><br><span data-decode>DESIGN THAT RESPONDS.</span></p>
+            </div>
+          </div>
+          <!-- Celular: bloque técnico arriba a la derecha (maqueta responsive) -->
+          <div class="hero-data-m" aria-hidden="true">
+            <p class="hd-brand" data-decode>QUEST[LAB]®</p>
+            <p data-decode>03°25'49"N / 076°31'11"W</p>
+            <p class="hd-dim"><span data-decode>QLAB.2026 / EST.1995</span><br><span data-decode>FEEL / MOTION / PROTECTION</span><br><span data-decode>FUNCTION IS PART OF THE FORM.</span></p>
+            <p class="hd-dim" data-decode>Q95 / LAB</p>
+          </div>
+          <div class="hero-data right" aria-hidden="true">
+            <div class="hd-scale"><span>00</span><span>95</span><i></i></div>
+            <p><span data-decode>Q95 / LAB26</span><br><span data-decode>APPLICATION: DAILY MOVEMENT</span><br><span data-decode>DESIGNED TO ADAPT</span></p>
+            <p class="hd-strong" data-decode>PROTECTION / FEEL / MOTION</p>
+            <p class="hd-dim" data-decode>FUNCTION IS PART OF THE FORM.</p>
+            <div class="hd-scale big"><span>00</span><span>95</span><i></i></div>
+            <p class="hd-mid"><span data-decode>SYS.1995 / MODULE:</span><br><span data-decode>LAB_2026</span></p>
+          </div>
+
         </div>
         <!-- Llamado a la acción: debajo de la foto (no tapa a James), baja a la Colección -->
         <div class="hero-cta">
-          <a class="btn" href="#coleccion">VER LA COLECCIÓN <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="#coleccion">DESCÚBRELO AHORA <span aria-hidden="true">↓</span></a>
         </div>
       </section>
 
@@ -76,6 +107,24 @@
             <p class="lead-sm reveal">Cada material, construcción y detalle están pensados para acompañarte en contextos que cambian, jornadas que se extienden y movimiento que no se detiene.</p>
           </div>
           <p class="tech-foot reveal"><span>Q95 / LAB26</span><span>PROTOCOL: OBSERVE / TEST / REFINE</span></p>
+        </div>
+      </section>
+
+      <!-- ============ CINTA DE MOVIMIENTO — transición animada (referente integrated-reasoning) ============
+           Al bajar, la cinta pasa de una línea fina a una cinta de líneas que se ondula y gira,
+           en escala de grises (gris → blanco → gris claro). -->
+      <section class="motion" id="movimiento" aria-label="Movimiento">
+        <div class="motion-sticky">
+          <canvas class="motion-canvas" data-ribbon aria-hidden="true"></canvas>
+          <!-- Eslogan: PROVE YOURSELF desde el archivo oficial (manual p.9) + su complemento en JetBrains Mono -->
+          <div class="motion-slogan">
+            <p class="motion-nothing"><span aria-hidden="true">//</span> NOTHING TO PROVE.</p>
+            <img src="assets/brand/prove-yourself.png" alt="PROVE YOURSELF" width="1822" height="463">
+          </div>
+          <div class="wrap motion-ui">
+            <div class="kicker"><span>QUEST[LAB] / MOTION</span><span>DESIGNED TO ADAPT.</span></div>
+            <p class="motion-code"><span data-ribbon-readout>MOTION 000%</span><br>SYS.1995 / MODULE: LAB_2026</p>
+          </div>
         </div>
       </section>
 
@@ -94,84 +143,59 @@
         <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
           <!-- LIQUID FORM · camisa slim manga larga: Expand Motion 4-Way -->
           <symbol id="i-liquid" viewBox="0 0 64 64">
-            <path d="M24 9 14 13 8 51l6 2 4-27v32h28V26l4 27 6-2-6-38-10-4"/>
-            <path d="m24 9 3-3h10l3 3-8 6z"/>
-            <path class="dash" stroke-dasharray="1.6 2.2" d="M32 15v43"/>
-            <path d="M21 46c2.2-1.6 3.8 1.6 6 0s3.8 1.6 6 0 3.8 1.6 6 0 3.8 1.6 5.5 0"/>
-            <path d="M21 50.5c2.2-1.6 3.8 1.6 6 0s3.8 1.6 6 0 3.8 1.6 6 0 3.8 1.6 5.5 0"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="6.8" y="49.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="54.8" y="49.8" width="2.4" height="2.4"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="16.8" y="56.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="44.8" y="56.8" width="2.4" height="2.4"/>
+            <path d="M24 9 14 13 9.5 50.5l5.8 1.4L18.5 25v32h27V25l3.2 26.9 5.8-1.4L50 13 40 9"/>
+            <path d="M24 9l3.5-2.6h9L40 9l-5.6 6.4L32 12.6l-2.4 2.8Z"/>
+            <path d="M32 12.6V57"/>
+            <circle cx="33.9" cy="21" r=".9"/><circle cx="33.9" cy="30" r=".9"/><circle cx="33.9" cy="39" r=".9"/><circle cx="33.9" cy="48" r=".9"/>
+            <path d="M10.1 46l5.7 1.3M53.9 46l-5.7 1.3"/>
           </symbol>
 
           <!-- HELIX · camiseta slim, seamless: cuello sin costura + tacto frío -->
           <symbol id="i-helix" viewBox="0 0 64 64">
-            <path d="M24.5 10 15 14.5l-5 11 7 3.5 3.5-6V57h23V23l3.5 6 7-3.5-5-11-9.5-4.5"/>
-            <path class="dash" stroke-dasharray="1.6 2.2" d="M24.5 10c1.8 3.6 4.3 5.4 7.5 5.4s5.7-1.8 7.5-5.4"/>
-            <path d="M28 30h8M26.5 34h11M28 38h8"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="23.3" y="8.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="38.3" y="8.8" width="2.4" height="2.4"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="19.3" y="55.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="42.3" y="55.8" width="2.4" height="2.4"/>
+            <path d="M25.5 10.5 17 14l-5.5 10 5.6 2.8 3.4-4.3L21.5 40 20.5 56h23l-1-16 .9-17.5 3.4 4.3 5.6-2.8L47 14l-8.5-3.5c-1.4 3.6-3.6 5.4-6.5 5.4s-5.1-1.8-6.5-5.4Z"/>
+            <path class="dash" stroke-dasharray="1.4 2" d="M23.6 11.3c1.9 4.8 4.7 7.2 8.4 7.2s6.5-2.4 8.4-7.2"/>
           </symbol>
 
           <!-- PULSE · polo slim: Light Motion + seamless -->
           <symbol id="i-pulse" viewBox="0 0 64 64">
-            <path d="M23 10 12 15 6 27l8 4 4-7v33h28V24l4 7 8-4-6-12-11-5"/>
-            <path d="m23 10 4-3 5 9 5-9 4 3"/>
-            <path class="dash" stroke-dasharray="1.6 2.2" d="M32 16v10"/>
-            <path d="M21.5 30v5M24.5 30v5M39.5 30v5M42.5 30v5"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="10.8" y="13.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="50.8" y="13.8" width="2.4" height="2.4"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="16.8" y="55.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="44.8" y="55.8" width="2.4" height="2.4"/>
+            <path d="M24 10 14.5 14 9 25l6 2.8 3.5-4.3V56h27V23.5l3.5 4.3L55 25l-5.5-11L40 10"/>
+            <path d="M24 10l3-2.6L32 12l5-4.6 3 2.6-4.2 6.5L32 12l-3.8 4.5Z"/>
+            <path d="M32 12v12"/>
+            <circle cx="32" cy="17.5" r=".95"/><circle cx="32" cy="21.8" r=".95"/>
           </symbol>
 
           <!-- AXIOM · camiseta regular: precisión (mira técnica) -->
           <symbol id="i-axiom" viewBox="0 0 64 64">
-            <path d="M23 10 12 15 6 27l8 4 4-7v33h28V24l4 7 8-4-6-12-11-5c-2 4-5 6-9 6s-7-2-9-6Z"/>
-            <circle class="ring" fill="none" cx="32" cy="34" r="5.5"/>
-            <path d="M32 26v16M24 34h16"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="10.8" y="13.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="50.8" y="13.8" width="2.4" height="2.4"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="16.8" y="55.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="44.8" y="55.8" width="2.4" height="2.4"/>
+            <path d="M24 10 13 14 7.5 26l6.5 3 3.5-4.5V56h29V24.5l3.5 4.5 6.5-3L51 14l-11-4c-1.6 4-4.3 6-8 6s-6.4-2-8-6Z"/>
+            <path d="M21.4 11c2 5.3 5.6 8 10.6 8s8.6-2.7 10.6-8"/>
           </symbol>
 
           <!-- DRIFT · camiseta loose: cuello 2x2 pesado (doble) -->
           <symbol id="i-drift" viewBox="0 0 64 64">
-            <path d="M21 11 9 16 4 29l9 4 4-7v31h30V26l4 7 9-4-5-13-12-5"/>
-            <path d="M21 11c2 4 5.5 6 11 6s9-2 11-6"/>
-            <path d="M24 11c1.8 2.8 4.4 4 8 4s6.2-1.2 8-4"/>
-            <path class="dash" stroke-dasharray="1.6 2.2" d="M13 33v8M51 33v8"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="7.8" y="14.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="53.8" y="14.8" width="2.4" height="2.4"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="15.8" y="55.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="45.8" y="55.8" width="2.4" height="2.4"/>
+            <path d="M24 10 9 12.8 4.5 31.5l8.8 1 1.2-8.5V52h35V24l1.2 8.5 8.8-1L55 12.8 40 10c-1.6 3.6-4.3 5.4-8 5.4s-6.4-1.8-8-5.4Z"/>
+            <path class="dash" stroke-dasharray="1.4 2" d="M14.5 24 13 12.2M49.5 24 51 12.2"/>
           </symbol>
 
           <!-- VECTOR · pantalón stretch: pretina ergonómica + bolsillo oculto + vector -->
           <symbol id="i-vector" viewBox="0 0 64 64">
-            <path d="M20 7h24l3 51H35.5L32 22l-3.5 36H17Z"/>
-            <path d="M20 10.5h24M20 13.5h24"/>
-            <path class="dash" stroke-dasharray="1.6 2.2" d="M37 18h5v6"/>
-            <path d="m22 50 5-22m-2.4 1.6L27 28l.9 2.8"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="15.8" y="56.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="27.3" y="56.8" width="2.4" height="2.4"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="34.3" y="56.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="45.8" y="56.8" width="2.4" height="2.4"/>
+            <path d="M19 8h26l2.5 49H36.2L32 24.5 27.8 57H16.5Z"/>
+            <path d="M19.2 12.5h25.6"/>
+            <path d="M21.6 12.5c.8 3.6 2.7 5.8 5.6 6.4M42.4 12.5c-.8 3.6-2.7 5.8-5.6 6.4"/>
           </symbol>
 
           <!-- NIMBUS · chaqueta slim: waterproof + costuras termoselladas -->
           <symbol id="i-nimbus" viewBox="0 0 64 64">
-            <path d="M23 15c0-10 18-10 18 0l10 3 6 32-7 2-3-22v28H17V30l-3 22-7-2 6-32Z"/>
-            <path class="dash" stroke-dasharray="1.6 2.2" d="M23 15h18"/>
-            <path class="dash" stroke-dasharray="1.6 2.2" d="M17 24h30"/>
-            <path d="M32 15v43"/>
-            <path d="M51 5.5s-2.6 3-2.6 4.8a2.6 2.6 0 0 0 5.2 0c0-1.8-2.6-4.8-2.6-4.8Z"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="5.8" y="48.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="55.8" y="48.8" width="2.4" height="2.4"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="15.8" y="56.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="45.8" y="56.8" width="2.4" height="2.4"/>
+            <path d="M23 16c-2.6-12.6 20.6-12.6 18 0l9.5 2.6 5.5 33.4-6 1.5L46.5 29v28h-29V29l-3.5 24.5-6-1.5L13.5 18.6Z"/>
+            <path d="M26.6 15.4c-.6-7.6 11.4-7.6 10.8 0"/>
+            <path d="M32 16.4V57"/>
+            <path d="M54.5 4.5s-2.5 2.9-2.5 4.6a2.5 2.5 0 0 0 5 0c0-1.7-2.5-4.6-2.5-4.6Z"/>
           </symbol>
           <!-- QUANTA TRAIL · zapatilla trail (perfil): tacos de tracción + plantilla adaptativa (punteada) -->
           <symbol id="i-quanta" viewBox="0 0 64 64">
-            <path d="M7 43 8 31c0-3.5 2-5.5 5-6.5l3-4 7 1 5 6.5 12 2.5 10 4c5.5 2 8.8 4.5 10 8.5"/>
-            <path d="M6 43h54c0 3-2 5.5-5 5.5H10.5C8 48.5 6 46.2 6 43Z"/>
-            <path d="M11 48.5v2.6M17 48.5v2.6M23 48.5v2.6M29 48.5v2.6M35 48.5v2.6M41 48.5v2.6M47 48.5v2.6M53 48.5v2.6"/>
-            <path d="m29.5 28.5 2.6-3.2M33.6 29.3l2.6-3.2M37.7 30.1l2.6-3.2"/>
-            <path d="M16 20.5 14.6 16.4 18 15.8l1 5"/>
-            <path d="M13.5 36.5c8-2.6 18-2.4 29 1"/>
-            <path class="dash" stroke-dasharray="1.6 2.2" d="M10 40h44"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="4.8" y="41.8" width="2.4" height="2.4"/><rect class="node" style="fill: var(--node-fill, #000)" x="58.8" y="41.8" width="2.4" height="2.4"/>
-            <rect class="node" style="fill: var(--node-fill, #000)" x="14.8" y="19.3" width="2.4" height="2.4"/>
+            <path d="M7.5 42c0-6.5 2-11.5 6.5-13.5l4.5-5.4c1.6-1.9 4.4-1.9 6 .1l5 6.3c6 1.6 14.6 3.4 20.5 5.6 4.4 1.7 7.6 3.9 7.6 6.9"/>
+            <path d="M6.5 42h51.6c0 3.4-2.2 5.6-5.4 5.6H11.8c-3 0-5.3-2.2-5.3-5.6Z"/>
+            <path d="M10.5 47.6 12 50h4.5l1.5-2.4M22 47.6l1.5 2.4H28l1.5-2.4M33.5 47.6 35 50h4.5l1.5-2.4M45 47.6l1.5 2.4H51l1.5-2.4"/>
+            <path d="M28.6 27.8l2.6-2.6M33 29.2l2.6-2.6M37.4 30.4l2.6-2.6"/>
           </symbol>
           <!-- Íconos de TECNOLOGÍA (estilo de las piezas oficiales) -->
           <symbol id="t-fresh" viewBox="0 0 24 24"><path d="M12 3.5v7M9 5.2l6 3.6M9 8.8l6-3.6"/><path d="M4 19.5c2-4 5-6 8-6s6 2 8 6"/></symbol>
@@ -197,9 +221,9 @@
 
             <article class="pv" id="liquid-form" data-pv="liquid-form">
               <div class="pv-media pv-mosaic">
-                <div class="pv-cell is-main"><img class="pv-photo" src="assets/fotos/liquid-form-provisional.jpg" alt="Camisa LIQUID FORM (foto provisional)" loading="lazy"></div>
-                <div class="pv-cell is-video"><img class="pv-photo" src="assets/fotos/lifestyle-m1.jpg" alt="LIQUID FORM en movimiento (foto provisional, video pendiente)" loading="lazy"></div>
-                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/fotos/lifestyle-m4.jpg" alt="LIQUID FORM en la ciudad (foto provisional)" loading="lazy"></div>
+                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/liquid-b.jpg" alt="Camisa LIQUID FORM negra" loading="lazy"></div>
+                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/liquid-a.jpg" alt="Camisa LIQUID FORM blanca" loading="lazy"></div>
+                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/liquid-c.jpg" alt="Camisa LIQUID FORM, detalle del cuello" loading="lazy"></div>
                 <div class="pv-hud" aria-hidden="true">
                   <span class="hud-tag"><i class="lime-dot"></i>QL / SCAN</span>
                   <span class="hud-mode"><b>DAILY MOVEMENT</b><span class="hud-switch"><i></i></span></span>
@@ -221,9 +245,9 @@
 
             <article class="pv is-active" id="helix" data-pv="helix">
               <div class="pv-media pv-mosaic">
-                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/helix-a.jpg" alt="Camiseta HELIX" loading="lazy"></div>
+                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/helix-modelo.jpg" alt="Camiseta HELIX negra" loading="lazy"></div>
                 <div class="pv-cell is-video"><video muted autoplay loop playsinline preload="metadata" poster="assets/video/helix-completo.jpg" src="assets/video/helix-completo.mp4"></video></div>
-                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/helix-b.jpg" alt="Camiseta HELIX, detalle del torso" loading="lazy"></div>
+                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/helix-detalle.jpg" alt="Camiseta HELIX, detalle del bajo con la firma de James Rodríguez" loading="lazy"></div>
                 <div class="pv-hud" aria-hidden="true">
                   <span class="hud-tag"><i class="lime-dot"></i>QL / SCAN</span>
                   <span class="hud-mode"><b>DAILY MOVEMENT</b><span class="hud-switch"><i></i></span></span>
@@ -247,8 +271,8 @@
             <article class="pv" id="pulse" data-pv="pulse">
               <div class="pv-media pv-mosaic">
                 <div class="pv-cell is-main"><video muted autoplay loop playsinline preload="metadata" data-start="0" poster="assets/video/polos-completo.jpg" src="assets/video/polos-completo.mp4"></video></div>
-                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/pulse-a.jpg" alt="Polo PULSE" loading="lazy"></div>
-                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/pulse-b.jpg" alt="Polo PULSE, detalle del cuello" loading="lazy"></div>
+                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/pulse-modelo.jpg" alt="Polo PULSE negro" loading="lazy"></div>
+                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/pulse-detalle.jpg" alt="Polo PULSE, detalle del cuello y la etiqueta [LAB]" loading="lazy"></div>
                 <div class="pv-hud" aria-hidden="true">
                   <span class="hud-tag"><i class="lime-dot"></i>QL / SCAN</span>
                   <span class="hud-mode"><b>DAILY MOVEMENT</b><span class="hud-switch"><i></i></span></span>
@@ -271,9 +295,9 @@
 
             <article class="pv" id="axiom" data-pv="axiom">
               <div class="pv-media pv-mosaic">
-                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/axiom-a.jpg" alt="Camiseta AXIOM" loading="lazy"></div>
+                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/axiom-modelo.jpg" alt="Camiseta AXIOM negra" loading="lazy"></div>
                 <div class="pv-cell is-video"><video muted autoplay loop playsinline preload="metadata" poster="assets/video/axiom-completo.jpg" src="assets/video/axiom-completo.mp4"></video></div>
-                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/axiom-b.jpg" alt="Camiseta AXIOM, detalle de la manga y el tejido" loading="lazy"></div>
+                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/axiom-detalle.jpg" alt="Camiseta AXIOM, detalle del cuello" loading="lazy"></div>
                 <div class="pv-hud" aria-hidden="true">
                   <span class="hud-tag"><i class="lime-dot"></i>QL / SCAN</span>
                   <span class="hud-mode"><b>DAILY MOVEMENT</b><span class="hud-switch"><i></i></span></span>
@@ -297,8 +321,8 @@
             <article class="pv" id="drift" data-pv="drift">
               <div class="pv-media pv-mosaic">
                 <div class="pv-cell is-main"><video muted autoplay loop playsinline preload="metadata" poster="assets/video/drift-completo.jpg" src="assets/video/drift-completo.mp4"></video></div>
-                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/drift-a.jpg" alt="Camiseta DRIFT" loading="lazy"></div>
-                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/drift-b.jpg" alt="Camiseta DRIFT: corte loose, cuello y mangas" loading="lazy"></div>
+                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/drift-modelo.jpg" alt="Camiseta DRIFT negra" loading="lazy"></div>
+                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/drift-detalle.jpg" alt="Camiseta DRIFT, parche [LAB] en la espalda" loading="lazy"></div>
                 <div class="pv-hud" aria-hidden="true">
                   <span class="hud-tag"><i class="lime-dot"></i>QL / SCAN</span>
                   <span class="hud-mode"><b>DAILY MOVEMENT</b><span class="hud-switch"><i></i></span></span>
@@ -321,9 +345,9 @@
 
             <article class="pv" id="vector" data-pv="vector">
               <div class="pv-media pv-mosaic">
-                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/vector-a.jpg" alt="Pantalón VECTOR" loading="lazy"></div>
+                <div class="pv-cell is-main"><img class="pv-photo" src="assets/producto-fotos/vector-modelo.jpg" alt="Pantalón VECTOR negro" loading="lazy"></div>
                 <div class="pv-cell is-video"><video muted autoplay loop playsinline preload="metadata" data-start="0" poster="assets/video/pantalon-completo.jpg" src="assets/video/pantalon-completo.mp4"></video></div>
-                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/vector-b.jpg" alt="Pantalón VECTOR, detalle" loading="lazy"></div>
+                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/vector-detalle.jpg" alt="Pantalón VECTOR, detalle de la pretina [LAB]" loading="lazy"></div>
                 <div class="pv-hud" aria-hidden="true">
                   <span class="hud-tag"><i class="lime-dot"></i>QL / SCAN</span>
                   <span class="hud-mode"><b>DAILY MOVEMENT</b><span class="hud-switch"><i></i></span></span>
@@ -347,8 +371,8 @@
             <article class="pv" id="nimbus" data-pv="nimbus">
               <div class="pv-media pv-mosaic">
                 <div class="pv-cell is-main"><video muted autoplay loop playsinline preload="metadata" data-start="0" poster="assets/video/chaqueta-completo.jpg" src="assets/video/chaqueta-completo.mp4"></video></div>
-                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/nimbus-a.jpg" alt="Chaqueta NIMBUS" loading="lazy"></div>
-                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/nimbus-b.jpg" alt="Chaqueta NIMBUS con capota" loading="lazy"></div>
+                <div class="pv-cell is-video"><img class="pv-photo" src="assets/producto-fotos/nimbus-modelo.jpg" alt="Chaqueta NIMBUS gris con capucha" loading="lazy"></div>
+                <div class="pv-cell is-detail"><img class="pv-photo" src="assets/producto-fotos/nimbus-detalle.jpg" alt="Chaqueta NIMBUS, emblema James Rodríguez" loading="lazy"></div>
                 <div class="pv-hud" aria-hidden="true">
                   <span class="hud-tag"><i class="lime-dot"></i>QL / SCAN</span>
                   <span class="hud-mode"><b>DAILY MOVEMENT</b><span class="hud-switch"><i></i></span></span>
@@ -438,19 +462,6 @@
               <!-- Call to action de compra. URL de la tienda PENDIENTE: reemplazar href="#" por el enlace real -->
               <a class="btn btn-solid xray-buy reveal" href="#vt-quanta-trail" data-vt="quanta-trail">COMPRAR QUANTA TRAIL <span aria-hidden="true">↓</span></a>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ CINTA DE MOVIMIENTO — transición animada (referente integrated-reasoning) ============
-           Al bajar, la cinta pasa de una línea fina a una cinta de líneas que se ondula y gira,
-           y cambia de gris a blanco, azul QL y lima. Solo colores del manual. -->
-      <section class="motion" id="movimiento" aria-label="Movimiento">
-        <div class="motion-sticky">
-          <canvas class="motion-canvas" data-ribbon aria-hidden="true"></canvas>
-          <div class="wrap motion-ui">
-            <div class="kicker"><span>QUEST[LAB] / MOTION</span><span>DESIGNED TO ADAPT.</span></div>
-            <p class="motion-code"><span data-ribbon-readout>MOTION 000%</span><br>SYS.1995 / MODULE: LAB_2026</p>
           </div>
         </div>
       </section>
@@ -685,53 +696,53 @@
           </div>
 
           <div class="vt-grid" id="vt-grid">
-            <article class="vt-card reveal" id="vt-liquid-form" data-cat="camisa">
-              <div class="vt-media"><div class="vt-illus"><svg><use href="#i-liquid"/></svg></div><span class="vt-badge">NUEVO PRODUCTO</span></div>
+            <article class="vt-card reveal" id="vt-liquid-form" data-key="liquid-form" data-sizes="S M L XL" data-cat="camisa">
+              <div class="vt-media vt-gallery"><img src="assets/vitrina/liquid-form-019-5.jpg" alt="LIQUID FORM negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/liquid-form-019-6.jpg" alt="LIQUID FORM negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/liquid-form-018-5.jpg" alt="LIQUID FORM blanco" loading="lazy" data-color="BLANCO"><img src="assets/vitrina/liquid-form-018-6.jpg" alt="LIQUID FORM blanco" loading="lazy" data-color="BLANCO"><img src="assets/vitrina/liquid-form-018-7.jpg" alt="LIQUID FORM blanco" loading="lazy" data-color="BLANCO"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">CAMISA</p><h3>LIQUID FORM</h3><p class="vt-sub">Camisa · slim, manga larga</p>
               <p class="vt-price">Precio por confirmar</p>
-              <a class="vt-buy" href="#" data-buy="liquid-form">COMPRAR</a>
+              <a class="vt-buy" href="#" data-open="liquid-form">COMPRAR</a>
             </article>
-            <article class="vt-card reveal" id="vt-helix" data-cat="camisetas">
-              <div class="vt-media"><img src="assets/vitrina/vt-helix.jpg" alt="Camiseta HELIX negra (foto de catálogo provisional)" loading="lazy"><span class="vt-badge">NUEVO PRODUCTO</span></div>
+            <article class="vt-card reveal" id="vt-helix" data-key="helix" data-sizes="S M L XL" data-cat="camisetas">
+              <div class="vt-media vt-gallery"><img src="assets/vitrina/helix-019-5.jpg" alt="HELIX negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/helix-019-6.jpg" alt="HELIX negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/helix-083-4.jpg" alt="HELIX azul navy" loading="lazy" data-color="AZUL NAVY"><img src="assets/vitrina/helix-083-5.jpg" alt="HELIX azul navy" loading="lazy" data-color="AZUL NAVY"><img src="assets/vitrina/helix-593-4.jpg" alt="HELIX marfil" loading="lazy" data-color="MARFIL"><img src="assets/vitrina/helix-593-5.jpg" alt="HELIX marfil" loading="lazy" data-color="MARFIL"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">CAMISETA</p><h3>HELIX</h3><p class="vt-sub">Camiseta · slim, algodón y viscosa</p>
               <p class="vt-price">Precio por confirmar</p>
-              <a class="vt-buy" href="#" data-buy="helix">COMPRAR</a>
+              <a class="vt-buy" href="#" data-open="helix">COMPRAR</a>
             </article>
-            <article class="vt-card reveal" id="vt-axiom" data-cat="camisetas">
-              <div class="vt-media"><img src="assets/vitrina/vt-axiom.jpg" alt="Camiseta AXIOM blanca (foto de catálogo provisional)" loading="lazy"><span class="vt-badge">NUEVO PRODUCTO</span></div>
+            <article class="vt-card reveal" id="vt-axiom" data-key="axiom" data-sizes="S M L XL" data-cat="camisetas">
+              <div class="vt-media vt-gallery"><img src="assets/vitrina/axiom-019-3.jpg" alt="AXIOM negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/axiom-019-4.jpg" alt="AXIOM negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/axiom-018-5.jpg" alt="AXIOM blanco" loading="lazy" data-color="BLANCO"><img src="assets/vitrina/axiom-018-6.jpg" alt="AXIOM blanco" loading="lazy" data-color="BLANCO"><img src="assets/vitrina/axiom-036-1.jpg" alt="AXIOM gris" loading="lazy" data-color="GRIS"><img src="assets/vitrina/axiom-036-2.jpg" alt="AXIOM gris" loading="lazy" data-color="GRIS"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">CAMISETA</p><h3>AXIOM</h3><p class="vt-sub">Camiseta · regular, algodón y elastano</p>
               <p class="vt-price">Precio por confirmar</p>
-              <a class="vt-buy" href="#" data-buy="axiom">COMPRAR</a>
+              <a class="vt-buy" href="#" data-open="axiom">COMPRAR</a>
             </article>
-            <article class="vt-card reveal" id="vt-drift" data-cat="camisetas">
-              <div class="vt-media"><img src="assets/vitrina/vt-drift.jpg" alt="Camiseta DRIFT verde (foto de catálogo provisional)" loading="lazy"><span class="vt-badge">NUEVO PRODUCTO</span></div>
+            <article class="vt-card reveal" id="vt-drift" data-key="drift" data-sizes="S M L XL" data-cat="camisetas">
+              <div class="vt-media vt-gallery"><img src="assets/vitrina/drift-019-4.jpg" alt="DRIFT negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/drift-019-5.jpg" alt="DRIFT negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/drift-022-4.jpg" alt="DRIFT arena" loading="lazy" data-color="ARENA"><img src="assets/vitrina/drift-022-5.jpg" alt="DRIFT arena" loading="lazy" data-color="ARENA"><img src="assets/vitrina/drift-593-4.jpg" alt="DRIFT marfil" loading="lazy" data-color="MARFIL"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">CAMISETA</p><h3>DRIFT</h3><p class="vt-sub">Camiseta · loose, algodón peach</p>
               <p class="vt-price">Precio por confirmar</p>
-              <a class="vt-buy" href="#" data-buy="drift">COMPRAR</a>
+              <a class="vt-buy" href="#" data-open="drift">COMPRAR</a>
             </article>
-            <article class="vt-card reveal" id="vt-pulse" data-cat="polo">
-              <div class="vt-media"><img src="assets/vitrina/vt-pulse.jpg" alt="Polo PULSE gris (foto de catálogo provisional)" loading="lazy"><span class="vt-badge">NUEVO PRODUCTO</span></div>
+            <article class="vt-card reveal" id="vt-pulse" data-key="pulse" data-sizes="S M L XL" data-cat="polo">
+              <div class="vt-media vt-gallery"><img src="assets/vitrina/pulse-019-5.jpg" alt="PULSE negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/pulse-019-6.jpg" alt="PULSE negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/pulse-036-4.jpg" alt="PULSE gris" loading="lazy" data-color="GRIS"><img src="assets/vitrina/pulse-036-5.jpg" alt="PULSE gris" loading="lazy" data-color="GRIS"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">POLO</p><h3>PULSE</h3><p class="vt-sub">Polo · slim, poliéster y elastano</p>
               <p class="vt-price">Precio por confirmar</p>
-              <a class="vt-buy" href="#" data-buy="pulse">COMPRAR</a>
+              <a class="vt-buy" href="#" data-open="pulse">COMPRAR</a>
             </article>
-            <article class="vt-card reveal" id="vt-vector" data-cat="pantalon">
-              <div class="vt-media"><img src="assets/vitrina/vt-vector.jpg" alt="Pantalón VECTOR (foto de catálogo provisional)" loading="lazy"><span class="vt-badge">NUEVO PRODUCTO</span></div>
+            <article class="vt-card reveal" id="vt-vector" data-key="vector" data-sizes="30 32 34 36 38" data-cat="pantalon">
+              <div class="vt-media vt-gallery"><img src="assets/vitrina/vector-019-6.jpg" alt="VECTOR negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/vector-019-7.jpg" alt="VECTOR negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/vector-022-3.jpg" alt="VECTOR arena" loading="lazy" data-color="ARENA"><img src="assets/vitrina/vector-022-4.jpg" alt="VECTOR arena" loading="lazy" data-color="ARENA"><img src="assets/vitrina/vector-036-5.jpg" alt="VECTOR gris" loading="lazy" data-color="GRIS"><img src="assets/vitrina/vector-036-6.jpg" alt="VECTOR gris" loading="lazy" data-color="GRIS"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">PANTALÓN</p><h3>VECTOR</h3><p class="vt-sub">Pantalón · modern slim</p>
               <p class="vt-price">Precio por confirmar</p>
-              <a class="vt-buy" href="#" data-buy="vector">COMPRAR</a>
+              <a class="vt-buy" href="#" data-open="vector">COMPRAR</a>
             </article>
-            <article class="vt-card reveal" id="vt-nimbus" data-cat="chaqueta">
-              <div class="vt-media"><img src="assets/vitrina/vt-nimbus.jpg" alt="Chaqueta NIMBUS (foto de catálogo provisional)" loading="lazy"><span class="vt-badge">NUEVO PRODUCTO</span></div>
+            <article class="vt-card reveal" id="vt-nimbus" data-key="nimbus" data-sizes="S M L XL" data-cat="chaqueta">
+              <div class="vt-media vt-gallery"><img src="assets/vitrina/nimbus-019-6.jpg" alt="NIMBUS negro" loading="lazy" class="is-on" data-color="NEGRO"><img src="assets/vitrina/nimbus-019-7.jpg" alt="NIMBUS negro" loading="lazy" data-color="NEGRO"><img src="assets/vitrina/nimbus-036-7.jpg" alt="NIMBUS gris" loading="lazy" data-color="GRIS"><img src="assets/vitrina/nimbus-036-8.jpg" alt="NIMBUS gris" loading="lazy" data-color="GRIS"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">CHAQUETA</p><h3>NIMBUS</h3><p class="vt-sub">Chaqueta impermeable · slim</p>
               <p class="vt-price">Precio por confirmar</p>
-              <a class="vt-buy" href="#" data-buy="nimbus">COMPRAR</a>
+              <a class="vt-buy" href="#" data-open="nimbus">COMPRAR</a>
             </article>
-            <article class="vt-card reveal" id="vt-quanta-trail" data-cat="calzado">
+            <article class="vt-card reveal" id="vt-quanta-trail" data-key="quanta-trail" data-sizes="39 40 41 42 43 44" data-cat="calzado">
               <div class="vt-media"><img src="assets/vitrina/vt-quanta.jpg" alt="Zapatillas QUANTA TRAIL (foto de catálogo provisional)" loading="lazy"><span class="vt-badge">NUEVO PRODUCTO</span></div>
               <p class="vt-cat">CALZADO</p><h3>QUANTA TRAIL</h3><p class="vt-sub">Zapatillas trail</p>
               <p class="vt-price">Precio por confirmar</p>
-              <a class="vt-buy" href="#" data-buy="quanta-trail">COMPRAR</a>
+              <a class="vt-buy" href="#" data-open="quanta-trail">COMPRAR</a>
             </article>
           </div>
         </div>
@@ -752,6 +763,49 @@
       </section>
 
     </main>
+
+    <!-- ============ VENTANA DE PRODUCTO (vitrina) ============
+         PRECIOS y TALLAS PROVISIONALES: cambiar data-sizes y "Precio por confirmar" en cada ficha de la vitrina.
+         El carrito guarda los productos en este navegador; el pago se conecta cuando esté la URL de la tienda. -->
+    <dialog class="pd" id="pd" aria-labelledby="pd-name">
+      <button type="button" class="pd-close" aria-label="Cerrar">✕</button>
+      <div class="pd-grid">
+        <div class="pd-media">
+          <div class="pd-main"></div>
+          <div class="pd-thumbs"></div>
+        </div>
+        <div class="pd-info">
+          <p class="pd-cat"></p>
+          <h3 class="pd-name" id="pd-name"></h3>
+          <p class="pd-price"></p>
+          <p class="pd-desc"></p>
+          <div class="pd-block pd-colors-block">
+            <p class="pd-label">COLOR <span class="pd-color-name"></span></p>
+            <div class="pd-colors" role="radiogroup" aria-label="Color"></div>
+          </div>
+          <div class="pd-block">
+            <p class="pd-label">TALLA <span class="pd-note">(provisional)</span></p>
+            <div class="pd-sizes" role="radiogroup" aria-label="Talla"></div>
+          </div>
+          <button type="button" class="pd-add">AGREGAR AL CARRITO</button>
+          <p class="pd-msg" aria-live="polite"></p>
+          <dl class="pd-specs"></dl>
+          <ul class="pd-tech"></ul>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Carrito -->
+    <button type="button" class="cart-pill" hidden aria-label="Ver carrito">CARRITO <b>0</b></button>
+    <dialog class="cart" id="cart" aria-labelledby="cart-title">
+      <button type="button" class="pd-close" aria-label="Cerrar">✕</button>
+      <h3 id="cart-title" class="cart-title">CARRITO</h3>
+      <ul class="cart-list"></ul>
+      <p class="cart-empty">Aún no has agregado productos.</p>
+      <button type="button" class="pd-add cart-pay" disabled>IR A PAGAR</button>
+      <p class="pd-note cart-note">El pago se habilitará cuando la tienda esté conectada.</p>
+    </dialog>
+
 
     <div class="grain" aria-hidden="true"></div>
     <script src="script.js" defer></script>

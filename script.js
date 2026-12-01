@@ -269,14 +269,17 @@
     const W = mobile ? 0.7 : 0.32, H = mobile ? 0.1 : 0.13;
     const home = mobile ? { x: 0.5, y: 0.42 } : { x: 0.48, y: 0.435 };
     let cx = home.x, cy = home.y, tx = home.x, ty = home.y, visible = false;
-    // Límite superior: la ventana nítida empieza debajo del logo (no se sube sobre él)
-    const logo = $(".hero-lockup");
-    let minY = H / 2 + 0.05;
+    // Límites: la ventana nítida va entre los códigos de arriba y el logo [LAB] de abajo (no los tapa)
+    const logo = $(".hero-lockup"), code = $(".hero-code.left", el);
+    let minY = H / 2 + 0.05, maxY = 1 - H / 2 - 0.05;
     const measure = () => {
-      if (!logo) return;
-      const r = el.getBoundingClientRect(), l = logo.getBoundingClientRect();
-      const tag = $(".frost-text.top", el), th = tag ? tag.offsetHeight + 12 : 0;   // texto que va encima de la ventana
-      if (r.height) minY = Math.max(H / 2 + 0.05, (l.bottom - r.top + th + 14) / r.height + H / 2);
+      const r = el.getBoundingClientRect();
+      if (!r.height) return;
+      const tag = $(".frost-text.top", el), th = tag ? tag.offsetHeight + 12 : 0;      // texto encima de la ventana
+      const tagB = $(".frost-text.bottom", el), tb = tagB ? tagB.offsetHeight + 12 : 0; // texto debajo
+      if (code) minY = Math.max(H / 2 + 0.05, (code.getBoundingClientRect().bottom - r.top + th + 14) / r.height + H / 2);
+      if (logo) maxY = Math.min(1 - H / 2 - 0.05, (logo.getBoundingClientRect().top - r.top - tb - 14) / r.height - H / 2);
+      if (maxY < minY) maxY = minY;
     };
     measure();
     addEventListener("resize", measure);
@@ -286,7 +289,7 @@
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect();
         tx = clamp((e.clientX - r.left) / r.width, W / 2, 1 - W / 2);
-        ty = clamp((e.clientY - r.top) / r.height, minY, 1 - H / 2 - 0.05);
+        ty = clamp((e.clientY - r.top) / r.height, minY, maxY);
       });
       el.addEventListener("pointerleave", () => { tx = home.x; ty = home.y; });
     } else if (!reduceMotion) {
@@ -295,7 +298,7 @@
       const follow = () => {
         const r = el.getBoundingClientRect();
         const k = clamp(-r.top / (r.height * 0.55), 0, 1);
-        ty = clamp(home.y + k * 0.32, minY, 1 - H / 2 - 0.05);
+        ty = clamp(home.y + k * 0.32, minY, maxY);
         tx = home.x;
       };
       addEventListener("scroll", follow, { passive: true });
@@ -393,7 +396,7 @@
     const ctx = canvas.getContext("2d");
     const N = 26;                                   // líneas de la cinta
     const C = {                                     // colores del manual
-      grey: [104, 103, 103], white: [255, 255, 255], blue: [80, 104, 128], blueSoft: [142, 163, 187], lime: [228, 245, 73],
+      grey: [104, 103, 103], white: [255, 255, 255], light: [200, 199, 197], blue: [80, 104, 128], blueSoft: [142, 163, 187], lime: [228, 245, 73],
     };
     let w, h, dpr, visible = false, t = 0, p = 0, target = 0;
     const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
@@ -418,9 +421,9 @@
     const colorFor = (k, face) => {
       // k: posición de la línea en la cinta (0–1); el color avanza con el scroll
       let c;
-      if (p < 0.35) c = mix(C.grey, C.white, p / 0.35);
-      else if (p < 0.7) c = mix(C.white, mix(C.blueSoft, C.blue, k), (p - 0.35) / 0.35);
-      else c = mix(mix(C.blueSoft, C.blue, k), mix(C.blue, C.lime, k), (p - 0.7) / 0.3);
+      // solo escala de grises: gris → blanco → degradado de gris claro a gris a lo largo de la cinta
+      if (p < 0.45) c = mix(C.grey, C.white, p / 0.45);
+      else c = mix(C.white, mix(C.light, C.grey, k), (p - 0.45) / 0.55);
       const a = 0.25 + 0.65 * face;
       return `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
     };
@@ -600,6 +603,176 @@
     });
   }
 
+  /* ---------- Vitrina: muestras de color + galería por color en cada ficha ---------- */
+  const HEX = { "NEGRO": "#111111", "BLANCO": "#f7f7f5", "GRIS": "#5b5d61", "AZUL NAVY": "#1e2638", "MARFIL": "#ece7da", "ARENA": "#cbb999" };
+  const colorsOf = (imgs) => [...new Set(imgs.map((im) => im.dataset.color))];
+  function vtGalleries() {
+    $$(".vt-gallery").forEach((g) => {
+      const card = g.closest(".vt-card"), imgs = $$("img", g), name = $("h3", card)?.textContent || "";
+      const colors = colorsOf(imgs);
+      let color = colors[0], i = 0;
+      // muestras de color debajo de la foto
+      const sw = document.createElement("div");
+      sw.className = "vt-swatches"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Colores de " + name);
+      sw.innerHTML = colors.map((c) => `<button type="button" style="--c:${HEX[c] || "#999"}" data-color="${c}" aria-label="${c.toLowerCase()}" title="${c.toLowerCase()}"></button>`).join("");
+      g.after(sw);
+      // flechas + puntos (solo las fotos del color elegido)
+      const nav = document.createElement("div");
+      nav.className = "vt-nav";
+      nav.innerHTML = `<button type="button" class="vt-prev" aria-label="Foto anterior de ${name}">‹</button><span class="vt-dots"></span><button type="button" class="vt-next" aria-label="Foto siguiente de ${name}">›</button>`;
+      g.append(nav);
+      const dotsBox = $(".vt-dots", nav);
+      const set = () => imgs.filter((im) => im.dataset.color === color);
+      const show = () => {
+        const list = set();
+        i = (i + list.length) % list.length;
+        imgs.forEach((im) => im.classList.toggle("is-on", im === list[i]));
+        dotsBox.innerHTML = list.length > 1 ? list.map((_, k) => `<i${k === i ? ' class="is-on"' : ""}></i>`).join("") : "";
+        nav.classList.toggle("is-single", list.length < 2);
+        $$("button", sw).forEach((b) => b.setAttribute("aria-pressed", b.dataset.color === color));
+        card.dataset.color = color;
+      };
+      $$("button", sw).forEach((b) => b.addEventListener("click", () => { color = b.dataset.color; i = 0; show(); }));
+      $(".vt-prev", nav).addEventListener("click", (e) => { e.stopPropagation(); i--; show(); });
+      $(".vt-next", nav).addEventListener("click", (e) => { e.stopPropagation(); i++; show(); });
+      let x0 = null;
+      g.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") x0 = e.clientX; });
+      g.addEventListener("pointerup", (e) => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0; x0 = null;
+        if (Math.abs(dx) > 35) { i += dx < 0 ? 1 : -1; show(); g.dataset.swiped = 1; }
+      });
+      show();
+    });
+  }
+
+  /* ---------- Vitrina: ventana con la información del producto + carrito ---------- */
+  function productModal() {
+    const pd = $("#pd"), cartDlg = $("#cart"), pill = $(".cart-pill");
+    if (!pd || !pd.showModal) return;
+    let cur = null, color = null, size = null, pi = 0;
+    const store = {
+      get() { try { return JSON.parse(localStorage.getItem("ql-cart") || "[]"); } catch { return []; } },
+      set(v) { try { localStorage.setItem("ql-cart", JSON.stringify(v)); } catch {} },
+    };
+    let cart = store.get();
+
+    // información de la prenda tomada de la Colección (o de la sección del calzado)
+    const infoFor = (key) => {
+      const src = key === "quanta-trail" ? $("#xray .xray-copy") : document.getElementById(key);
+      if (!src) return { desc: "", specs: [], tech: [] };
+      return {
+        desc: $(".pv-desc", src)?.textContent.trim() || "",
+        specs: $$(".pv-specs > div", src).map((d) => [$("dt", d).textContent, $("dd", d).textContent]),
+        tech: $$(".pv-attrs li", src).map((li) => [$("b", li)?.textContent || "", $("span", li)?.textContent || ""]),
+      };
+    };
+
+    const paintMedia = () => {
+      const imgs = $$(".vt-media img", cur).filter((im) => !color || im.dataset.color === color);
+      pi = Math.min(pi, imgs.length - 1);
+      $(".pd-main", pd).innerHTML = imgs.length ? `<img src="${imgs[pi].src}" alt="${imgs[pi].alt}">` : "";
+      $(".pd-thumbs", pd).innerHTML = imgs.length > 1
+        ? imgs.map((im, k) => `<button type="button" class="${k === pi ? "is-on" : ""}" aria-label="Ver foto ${k + 1}"><img src="${im.src}" alt=""></button>`).join("") : "";
+      $$(".pd-thumbs button", pd).forEach((b, k) => b.addEventListener("click", () => { pi = k; paintMedia(); }));
+    };
+    const paintColor = () => {
+      $(".pd-color-name", pd).textContent = color ? "· " + color : "";
+      $$(".pd-colors button", pd).forEach((b) => b.setAttribute("aria-checked", b.dataset.color === color));
+      paintMedia();
+    };
+
+    const open = (card) => {
+      cur = card; size = null; pi = 0;
+      const imgs = $$(".vt-media img", card);
+      const colors = imgs.some((im) => im.dataset.color) ? colorsOf(imgs) : [];
+      color = card.dataset.color || colors[0] || null;
+      const info = infoFor(card.dataset.key);
+      $(".pd-cat", pd).textContent = $(".vt-cat", card).textContent;
+      $(".pd-name", pd).textContent = $("h3", card).textContent;
+      $(".pd-price", pd).textContent = $(".vt-price", card).textContent;
+      $(".pd-desc", pd).textContent = info.desc || $(".vt-sub", card).textContent;
+      $(".pd-colors-block", pd).hidden = !colors.length;
+      $(".pd-colors", pd).innerHTML = colors.map((c) => `<button type="button" role="radio" style="--c:${HEX[c] || "#999"}" data-color="${c}" aria-label="${c.toLowerCase()}" title="${c.toLowerCase()}"></button>`).join("");
+      $$(".pd-colors button", pd).forEach((b) => b.addEventListener("click", () => { color = b.dataset.color; pi = 0; paintColor(); }));
+      $(".pd-sizes", pd).innerHTML = (card.dataset.sizes || "").split(" ").map((t) => `<button type="button" role="radio" aria-checked="false">${t}</button>`).join("");
+      $$(".pd-sizes button", pd).forEach((b) => b.addEventListener("click", () => {
+        size = b.textContent;
+        $$(".pd-sizes button", pd).forEach((x) => x.setAttribute("aria-checked", x === b));
+        $(".pd-msg", pd).textContent = "";
+      }));
+      $(".pd-specs", pd).innerHTML = info.specs.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
+      $(".pd-tech", pd).innerHTML = info.tech.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join("");
+      $(".pd-msg", pd).textContent = "";
+      paintColor();
+      pd.showModal();
+      $(".pd-close", pd).focus();
+    };
+
+    const paintCart = () => {
+      const n = cart.reduce((a, it) => a + it.qty, 0);
+      pill.hidden = n === 0;
+      $("b", pill).textContent = n;
+      $(".cart-list", cartDlg).innerHTML = cart.map((it, k) =>
+        `<li><img src="${it.img}" alt=""><div><b>${it.name}</b><span>${[it.color, "Talla " + it.size].filter(Boolean).join(" · ")}</span><span>${it.qty} × ${it.price}</span></div><button type="button" data-k="${k}" aria-label="Quitar ${it.name}">Quitar</button></li>`).join("");
+      $(".cart-empty", cartDlg).hidden = cart.length > 0;
+      $$(".cart-list button", cartDlg).forEach((b) => b.addEventListener("click", () => { cart.splice(+b.dataset.k, 1); store.set(cart); paintCart(); }));
+    };
+
+    $(".pd-add", pd).addEventListener("click", () => {
+      if (!size) { $(".pd-msg", pd).textContent = "Elige una talla."; $(".pd-sizes button", pd)?.focus(); return; }
+      const name = $(".pd-name", pd).textContent, img = $(".pd-main img", pd)?.src || "";
+      const same = cart.find((it) => it.name === name && it.color === color && it.size === size);
+      if (same) same.qty++; else cart.push({ name, color, size, qty: 1, img, price: $(".pd-price", pd).textContent });
+      store.set(cart); paintCart();
+      $(".pd-msg", pd).textContent = `Agregado al carrito: ${name}${color ? " · " + color.toLowerCase() : ""} · talla ${size}.`;
+      pill.classList.remove("bump"); void pill.offsetWidth; pill.classList.add("bump");
+    });
+
+    // abrir: foto, nombre o botón COMPRAR de cada ficha
+    $$(".vt-card[data-key]").forEach((card) => {
+      $(".vt-media", card).addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        const g = $(".vt-gallery", card);
+        if (g && g.dataset.swiped) { delete g.dataset.swiped; return; }   // un deslizamiento no abre la ventana
+        open(card);
+      });
+      $("h3", card).addEventListener("click", () => open(card));
+      $(".vt-buy", card).addEventListener("click", (e) => { e.preventDefault(); open(card); });
+    });
+    // cerrar: botón, Esc (nativo) o clic fuera
+    [pd, cartDlg].forEach((d) => {
+      $(".pd-close", d).addEventListener("click", () => d.close());
+      d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+    });
+    pill.addEventListener("click", () => { paintCart(); cartDlg.showModal(); });
+    paintCart();
+  }
+
+  /* ---------- Hero: textos técnicos que se decodifican (y uno se re-decodifica de vez en cuando) ---------- */
+  function heroDecode() {
+    const els = $$("[data-decode]");
+    if (!els.length) return;
+    const CH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/[]_.:+-";
+    const run = (el, delay = 0) => {
+      const txt = el.dataset.txt || (el.dataset.txt = el.textContent);
+      if (reduceMotion) { el.textContent = txt; return; }
+      const start = performance.now() + delay, dur = 650 + txt.length * 22;
+      (function step(now) {
+        const p = (now - start) / dur;
+        if (p < 0) { el.textContent = txt.replace(/\S/g, " "); return requestAnimationFrame(step); }
+        if (p >= 1) { el.textContent = txt; return; }
+        const n = Math.floor(p * txt.length);
+        el.textContent = txt.slice(0, n) + txt.slice(n).replace(/\S/g, () => (Math.random() < 0.55 ? CH[(Math.random() * CH.length) | 0] : " "));
+        requestAnimationFrame(step);
+      })(performance.now());
+    };
+    els.forEach((el, k) => run(el, 500 + k * 90));
+    if (reduceMotion) return;
+    // de vez en cuando una línea vuelve a decodificarse (muy sutil)
+    setInterval(() => { if (!document.hidden && scrollY < innerHeight) run(els[(Math.random() * els.length) | 0]); }, 3200);
+  }
+
   progress();
   lifestyleParallax();
   looks();
@@ -623,9 +796,12 @@
   ribbon();
   press();
   xrayGallery();
+  heroDecode();
   frost();
   productViewer();
   vitrinaTabs();
+  vtGalleries();
+  productModal();
   buyLinks();
   videoToggles();
   videos();
