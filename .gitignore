@@ -27,3 +27,6 @@ _version-anterior/
 
 # Fotos originales de producto (1,1 GB; en la web van las versiones optimizadas de assets/)
 Fotos producto/
+
+# Videos originales sin texto (.mov); en la web van las versiones de assets/video
+Videos sin texto/
