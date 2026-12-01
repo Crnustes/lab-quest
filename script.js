@@ -267,7 +267,8 @@
     // Posición por defecto: la mirada (en % del marco). Ancho y alto de la ventana:
     const mobile = innerWidth <= 760;
     const W = mobile ? 0.7 : 0.32, H = mobile ? 0.1 : 0.13;
-    const home = mobile ? { x: 0.5, y: 0.42 } : { x: 0.48, y: 0.435 };
+    const home = mobile ? { x: 0.5, y: 0.42 } : { x: 0.48, y: window.__heroEyes || 0.435 };
+    addEventListener("hero-fit", () => { if (!mobile && window.__heroEyes) { home.y = window.__heroEyes; ty = home.y; } });
     let cx = home.x, cy = home.y, tx = home.x, ty = home.y, visible = false;
     // Límites: la ventana nítida va entre los códigos de arriba y el logo [LAB] de abajo (no los tapa)
     const logo = $(".hero-lockup"), code = $(".hero-code.left", el);
@@ -773,6 +774,45 @@
     setInterval(() => { if (!document.hidden && scrollY < innerHeight) run(els[(Math.random() * els.length) | 0]); }, 3200);
   }
 
+  /* ---------- Hero: foto completa (sin cortar la cabeza) y logo [LAB] debajo del mentón ----------
+     La foto ocupa todo el alto del marco. Si el marco es más ancho que la foto, sobra espacio negro a los lados
+     y los bordes de la foto se funden con el negro; si es más angosto (celular), se recortan solo los lados.
+     Posiciones medidas en la foto (fracción del alto): mentón 0.735, ojos 0.40. */
+  function heroFit() {
+    const frame = $(".campaign-frame"), imgs = $$(".frost-base, .frost-sharp"), logo = $(".hero-lockup"), lab = $(".lockup-lab");
+    if (!frame || !imgs.length) return;
+    const CHIN = 0.735, EYES = 0.40, GAP = 14;
+    const fit = () => {
+      const img = imgs[0];
+      if (!img.naturalWidth) return;
+      const W = frame.clientWidth, H = frame.clientHeight, ar = img.naturalWidth / img.naturalHeight;
+      const wide = W / H >= ar;                    // sobra ancho → foto completa con negro a los lados
+      const rw = wide ? H * ar : W;
+      const L = wide ? ((W - rw) / 2 / W) * 100 : 0, R = 100 - L, F = wide ? Math.min(12, (rw / W) * 100 * 0.14) : 0;
+      const mask = wide ? `linear-gradient(90deg, transparent ${L.toFixed(2)}%, #000 ${(L + F).toFixed(2)}%, #000 ${(R - F).toFixed(2)}%, transparent ${R.toFixed(2)}%)` : "none";
+      imgs.forEach((im) => {
+        im.style.objectFit = wide ? "contain" : "cover";
+        im.style.objectPosition = wide ? "50% 0%" : "58% 0%";
+        im.style.webkitMaskImage = im.style.maskImage = mask;
+      });
+      // la foto ocupa todo el alto en ambos casos: mentón y ojos son fracciones directas del marco
+      const chin = CHIN * H;
+      if (logo && lab) {
+        lab.style.width = "";
+        const ratio = lab.naturalHeight && lab.naturalWidth ? lab.naturalHeight / lab.naturalWidth : 0.25;
+        const bottom = parseFloat(getComputedStyle(logo).bottom) || 0;
+        const avail = H - bottom - GAP - chin;
+        if (avail < lab.getBoundingClientRect().width * ratio) lab.style.width = Math.max(140, avail / ratio) + "px";
+      }
+      window.__heroEyes = EYES;
+      frame.dataset.chin = CHIN.toFixed(3);
+    };
+    const ready = () => { fit(); dispatchEvent(new Event("hero-fit")); };
+    imgs.concat(lab ? [lab] : []).forEach((im) => { if (!im.complete) im.addEventListener("load", ready, { once: true }); });
+    fit();
+    addEventListener("resize", fit);
+  }
+
   progress();
   lifestyleParallax();
   looks();
@@ -797,6 +837,7 @@
   press();
   xrayGallery();
   heroDecode();
+  heroFit();
   frost();
   productViewer();
   vitrinaTabs();

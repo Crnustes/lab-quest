@@ -1718,3 +1718,18 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .hero-lockup .lockup-lab { width: min(54vw, 240px); }
 }
 @media (max-width: 760px) { .hero-campaign .hero-cta .btn { width: min(52vw, 260px); } }
+
+/* =========================================================
+   HERO: foto completa (sin zoom ni recorte arriba); negro a los lados cuando sobra ancho
+   ========================================================= */
+.campaign-frame { background: #000; }
+.frost-base, .frost-sharp { transform: none; object-fit: contain; object-position: 50% 0%; }
+.frost-base { filter: grayscale(1) contrast(1.08) brightness(1.02) blur(3px); }
+
+/* Luces laterales pegadas a los bordes del marco */
+.hero-light.l { background: radial-gradient(16% 60% at 0% 50%, rgba(142,163,187,.26), transparent 100%); }
+.hero-light.r { background: radial-gradient(16% 60% at 100% 50%, rgba(142,163,187,.26), transparent 100%); }
+@media (max-width: 760px) { .hero-light.l, .hero-light.r { background-size: auto; } .hero-light.l { background: radial-gradient(26% 50% at 0% 50%, rgba(142,163,187,.24), transparent 100%); } .hero-light.r { background: radial-gradient(26% 50% at 100% 50%, rgba(142,163,187,.24), transparent 100%); } }
+.hero-light.l { background: radial-gradient(16% 62% at 0% 50%, rgba(160,180,204,.42), transparent 100%); }
+.hero-light.r { background: radial-gradient(16% 62% at 100% 50%, rgba(160,180,204,.42), transparent 100%); }
+@keyframes heroLight { from { opacity: 0.45; } to { opacity: 0.8; } }
