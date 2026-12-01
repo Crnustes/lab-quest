@@ -1768,3 +1768,14 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .hero-campaign .campaign-frame { min-height: max(calc(100svh - var(--gutter) * 1.2 - 64px), 54vw); }
   .hero-campaign .hero-lockup, .hero-data { bottom: clamp(0.8rem, 1.6vw, 2.2rem); }
 }
+
+/* Hero a sangre: sin margen negro alrededor ni esquinas redondeadas */
+.hero, .hero.hero-campaign { padding-left: 0; padding-right: 0; padding-top: 0; }
+.hero-campaign .campaign-frame { border-radius: 0; }
+@media (min-width: 761px) { .hero-campaign .campaign-frame { min-height: max(calc(100svh - 64px), 54vw); } }
+
+/* Cinta: sin la línea bajo QUEST[LAB] / MOTION */
+.motion .kicker { border-bottom: 0; border-top: 0; }
+
+/* Cinta: líneas 20% más tenues */
+.motion-canvas { opacity: 0.8; }

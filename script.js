@@ -395,7 +395,7 @@
     const section = canvas.closest(".motion");
     const readout = $("[data-ribbon-readout]");
     const ctx = canvas.getContext("2d");
-    const N = 26;                                   // líneas de la cinta
+    const N = 16;                                   // líneas de la cinta (menos y más separadas: se leen como líneas)
     const C = {                                     // colores del manual
       grey: [104, 103, 103], white: [255, 255, 255], light: [200, 199, 197], blue: [80, 104, 128], blueSoft: [142, 163, 187], lime: [228, 245, 73],
     };
@@ -434,7 +434,7 @@
       const e = p * p * (3 - 2 * p);                 // suavizado
       const cy = h * 0.52;
       const amp = h * (0.03 + 0.17 * e);             // altura de la onda
-      const width = h * (0.004 + 0.13 * e);          // ancho de la cinta
+      const width = h * (0.006 + 0.21 * e);          // ancho de la cinta
       const twist = 0.4 + 2.2 * e;                   // cuánto gira la cinta
       const step = Math.max(6, w / 160);
       for (let i = 0; i < N; i++) {
